@@ -180,4 +180,4 @@ nav.main a{font-size:clamp(14px,.95vw,18px);padding-inline:clamp(12px,1.1vw,22px
 #deka-btn:hover img{transform:scale(1.12) rotate(-6deg)}
 #deka header .deka-ttl{display:flex;align-items:center;gap:10px}
 #deka header .deka-ttl img{width:30px;height:30px;object-fit:contain}
-.dk-tile .art--mascot img{height:100%;max-height:120px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.dk-tile .art--mascot img{height:clamp(150px,13vw,230px);width:auto;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
