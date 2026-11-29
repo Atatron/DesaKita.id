@@ -14,7 +14,7 @@
   if (!reduce) {
     var sel = ['main .page-head', '.phead', '.hero-t', '.dk-head > *', '.dk-hero', '.dk-tile', '.dk-person', '.dk-panel', '.card', '.fund',
       '.gc', '.news-card', '.tl', '.feat', '.acc', '.seg', '.tabs', '.adm-top', '.main-a .tbl', '.dk-login', '.chips2', '.map-ui'].join(',');
-    var items = $$(sel).filter(function (el) { return !el.closest('#deka') && !el.closest('#welcome') && !el.parentElement.closest('.rv'); });
+    var items = $$(sel).filter(function (el) { return !el.closest('#deka') && !el.closest('#welcome') && !el.parentElement.closest('.rv') && !el.closest('.fcar'); });
     var batch = 0, timer = null;
     items.forEach(function (el) { el.classList.add('rv'); });
     onView(items, function (el) {

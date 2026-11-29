@@ -216,3 +216,9 @@ nav.main a{font-size:clamp(14px,.95vw,18px);padding-inline:clamp(12px,1.1vw,22px
 .dk-loginform .dk-btn{width:100%;justify-content:center}
 #tour{width:min(420px,calc(100% - 36px))}
 #tour .tour-act{margin-left:auto}
+
+/* Cegah grid/flex anak melebar melewati layar (scroll horizontal di ponsel) */
+.grid>*,.wrap>*,.shell>*,.card,.row-between>*{min-width:0}
+.tabs,.fcar,.chips2{max-width:100%}
+.av svg.i{width:20px;height:20px}.tl .go b svg.i{width:16px;height:16px}
+.tl .go b{display:inline-grid;place-items:center}.tl .go b svg{width:16px;height:16px}

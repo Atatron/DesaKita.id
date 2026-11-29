@@ -19,7 +19,7 @@
   <div class="home-top">
     <img src="{{ asset('img/mark.png') }}" alt="" style="filter:brightness(0) invert(1)">
     <div class="hi"><b>{{ $greet }}</b><span>{{ $u && $u->isWarga() ? 'Warga '.$u->name : 'Warga '.$S('village_name') }}</span></div>
-    <a class="av" href="{{ route('pelayanan') }}" title="{{ $u ? 'Akun saya' : 'Masuk' }}">{{ $u ? mb_substr($u->name,0,1) : '↪' }}</a>
+    <a class="av" href="{{ route('pelayanan') }}" title="{{ $u ? 'Akun saya' : 'Masuk' }}">{{ $u ? mb_substr($u->name,0,1) : '' }}@unless($u)@include('partials.aicon',['n'=>'person'])@endunless</a>
   </div>
 
   <div class="wx">
@@ -31,9 +31,9 @@
 
   <div class="bento2">
     @foreach($tiles as [$r,$t,$d,$i])
-      <a class="tl" href="{{ route($r) }}"><div><h3>{{ $t }}</h3><p>{{ $d }}</p></div><div class="ic">@include('partials.icon',['n'=>$i])</div><div class="go"><span>Kunjungi</span><b>↗</b></div></a>
+      <a class="tl" href="{{ route($r) }}"><div><h3>{{ $t }}</h3><p>{{ $d }}</p></div><div class="ic">@include('partials.icon',['n'=>$i])</div><div class="go"><span>Kunjungi</span><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></b></div></a>
     @endforeach
-    <a class="tl wide" href="{{ route('pelayanan') }}"><div><h3>Pelayanan</h3><p>Pengaduan dan berbagai pelayanan masyarakat</p></div><div class="ic">@include('partials.icon',['n'=>'phone'])</div><div class="go"><span>Kunjungi</span><b>↗</b></div></a>
+    <a class="tl wide" href="{{ route('pelayanan') }}"><div><h3>Pelayanan</h3><p>Pengaduan dan berbagai pelayanan masyarakat</p></div><div class="ic">@include('partials.icon',['n'=>'phone'])</div><div class="go"><span>Kunjungi</span><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></b></div></a>
   </div>
 
   <div class="sec-t"><h2>Kabar Terbaru</h2><a href="{{ route('berita') }}">Lihat semua →</a></div>

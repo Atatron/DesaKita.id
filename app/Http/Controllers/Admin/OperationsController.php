@@ -84,16 +84,16 @@ class OperationsController extends Controller
         if (in_array($action, ['revisi', 'verifikasi'], true)) {
             abort_unless($letter->status === 'diajukan' || $user->isSuperAdmin(), 403);
             if ($action === 'revisi') {
-                abort_if(! $note, 422, 'Catatan revisi wajib diisi.');
+                if (! $note) return back()->withErrors(['note' => 'Catatan revisi wajib diisi.']);
                 $letter->update(['status' => 'perlu_revisi', 'note' => $note]);
             } else {
                 $letter->update(['status' => 'diverifikasi', 'note' => null]);
             }
         } else {
             abort_unless($user->isSuperAdmin(), 403, 'Hanya Super Admin yang dapat menyetujui & menandatangani (TTE).');
-            abort_unless($letter->status === 'diverifikasi', 422);
+            if ($letter->status !== 'diverifikasi') return back()->withErrors(['note' => 'Surat ini tidak sedang menunggu persetujuan.']);
             if ($action === 'kembalikan') {
-                abort_if(! $note, 422, 'Catatan perbaikan wajib diisi.');
+                if (! $note) return back()->withErrors(['note' => 'Catatan perbaikan wajib diisi.']);
                 $letter->update(['status' => 'diajukan', 'note' => 'Dikembalikan Super Admin: '.$note]);
             } else {
                 $letter->update([

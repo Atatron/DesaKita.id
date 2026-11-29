@@ -57,9 +57,17 @@ class PageController extends Controller
             ->when($request->q, fn ($x, $s) => $x->where('title', 'like', "%{$s}%"))
             ->orderByDesc('published_at')->paginate(6)->withQueryString();
 
-        $month = $request->query('bulan') ? \Carbon\Carbon::parse($request->query('bulan').'-01') : now()->startOfMonth();
-        $events = Event::whereBetween('event_date', [$month->copy()->startOfMonth(), $month->copy()->endOfMonth()])
-            ->orderBy('event_date')->get();
+        $bulan = $request->query('bulan');
+        $month = is_string($bulan) && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $bulan)
+            ? \Carbon\Carbon::createFromFormat('!Y-m', $bulan)
+            : now()->startOfMonth();
+        $inMonth = fn ($m) => Event::whereBetween('event_date', [$m->copy()->startOfMonth(), $m->copy()->endOfMonth()])->orderBy('event_date');
+        // Bila bulan ini belum punya agenda, tampilkan bulan agenda terdekat.
+        if (! $bulan && ! $inMonth($month)->exists()) {
+            $next = Event::where('event_date', '>=', now()->startOfDay())->orderBy('event_date')->first();
+            if ($next) $month = $next->event_date->copy()->startOfMonth();
+        }
+        $events = $inMonth($month)->get();
 
         return view('public.berita', [
             'detail' => $detail, 'list' => $list, 'month' => $month, 'events' => $events,

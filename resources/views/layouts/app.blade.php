@@ -40,7 +40,7 @@
   <div><h4>{{ $vn }}</h4><p class="small">{{ \App\Models\Setting::get('tagline') }}</p>
     <p class="small">{{ \App\Models\Setting::get('address') }}</p></div>
   <div><h4>Menu</h4>@foreach(array_slice($nav,1) as [$r,$i,$l])<div><a href="{{ route($r) }}">{{ $l }}</a></div>@endforeach</div>
-  <div><h4>Kontak</h4><div class="small">{{ \App\Models\Setting::get('phone') }}<br>✉ {{ \App\Models\Setting::get('email') }}<br>{{ \App\Models\Setting::get('office_hours') }}</div>
+  <div><h4>Kontak</h4><div class="small">{{ \App\Models\Setting::get('phone') }}<br>Email: {{ \App\Models\Setting::get('email') }}<br>{{ \App\Models\Setting::get('office_hours') }}</div>
     <p class="small"><a href="{{ route('admin.login') }}">Masuk Perangkat Desa</a></p></div>
 </div>
 <div class="wrap small center" style="margin-top:24px;opacity:.7">© {{ date('Y') }} Pemerintah {{ $vn }} · DesaKita.id</div></footer>

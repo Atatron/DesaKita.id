@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title','Pesan Kontak')
 @section('content')
-<div class="adm-top"><h1>✉Pesan Kontak</h1></div>
+<div class="adm-top"><h1>Pesan Kontak</h1></div>
 @forelse($rows as $m)
 <div class="card" style="margin-bottom:12px;{{ $m->is_read?'':'border-left:5px solid var(--amber)' }}"><div class="row-between"><b>{{ $m->subject ?: '(tanpa subjek)' }}</b><span class="muted small">{{ $m->created_at->translatedFormat('d M Y H:i') }}</span></div>
 <div class="muted small">{{ $m->name }} {{ $m->email ? '· '.$m->email : '' }}</div><p>{{ $m->message }}</p>
