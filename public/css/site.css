@@ -214,3 +214,5 @@ nav.main a{font-size:clamp(14px,.95vw,18px);padding-inline:clamp(12px,1.1vw,22px
 .dk-loginform input:focus{outline:2px solid var(--lime);outline-offset:1px}
 .dk-loginform .err{color:#ff9d9d;font-size:.85rem}
 .dk-loginform .dk-btn{width:100%;justify-content:center}
+#tour{width:min(420px,calc(100% - 36px))}
+#tour .tour-act{margin-left:auto}

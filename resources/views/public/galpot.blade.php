@@ -4,7 +4,7 @@
 @section('content')
 @php $emoji=['wisata'=>'','umkm'=>'','supplier'=>'','galeri'=>'']; $lbl=['wisata'=>'Wisata','umkm'=>'UMKM','supplier'=>'Supplier','galeri'=>'Galeri'];
  $av=['tersedia'=>['','Tersedia'],'pre-order'=>['blue','Pre-order'],'habis'=>['red','Habis']]; @endphp
-<div class="gh"><div class="shell" style="padding:0">
+<div class="gh"><div class="shell">
   <div class="phead" style="padding-top:0"><a class="pill" href="{{ route('home') }}">‹ Kembali</a><div class="tt"><b>Galpot</b><span>Galeri Potensi Desa</span></div></div>
   <span class="pill">Wisata, UMKM & Supplier</span>
   <h1>Pesona lokal,<br><em>cerita baru.</em></h1>
