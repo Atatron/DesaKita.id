@@ -127,3 +127,8 @@ footer{background:rgba(3,8,3,.8);border-top:1px solid var(--line);color:#b9c6b4;
 #deka-btn{background:var(--lime);color:#0b1600;bottom:96px}@media(min-width:861px){#deka-btn{bottom:24px}}#deka{background:#0d170d;border-color:var(--line);color:#fff;bottom:94px}#deka header{background:#142414;color:var(--lime)}
 #deka .log{background:#091009}.msg.bot{background:rgba(255,255,255,.08);border-color:var(--line);color:#fff}.msg.me{background:var(--lime);color:#0b1600}.chips button{background:rgba(255,255,255,.08);color:var(--lime);border-color:var(--line)}
 .login-box{margin-top:30px}.logo{background:var(--lime);color:#0b1600}
+
+.logo-img{width:38px;height:38px;border-radius:12px;object-fit:contain;background:var(--lime);padding:5px}
+.place .pi:empty{width:10px;height:10px;border-radius:50%;background:var(--lime);flex:none;margin:0 14px 0 0}
+.gc .im span{font-weight:700;color:var(--lime);letter-spacing:.04em}
+#deka-btn svg{display:block;margin:auto}

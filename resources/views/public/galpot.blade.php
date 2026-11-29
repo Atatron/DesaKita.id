@@ -2,7 +2,7 @@
 @section('title','Galpot')
 @section('ownhead','1')
 @section('content')
-@php $emoji=['wisata'=>'🌴','umkm'=>'🛍️','supplier'=>'🚚','galeri'=>'📸']; $lbl=['wisata'=>'Wisata','umkm'=>'UMKM','supplier'=>'Supplier','galeri'=>'Galeri'];
+@php $emoji=['wisata'=>'','umkm'=>'','supplier'=>'','galeri'=>'']; $lbl=['wisata'=>'Wisata','umkm'=>'UMKM','supplier'=>'Supplier','galeri'=>'Galeri'];
  $av=['tersedia'=>['','Tersedia'],'pre-order'=>['blue','Pre-order'],'habis'=>['red','Habis']]; @endphp
 <div class="gh"><div class="shell" style="padding:0">
   <div class="phead" style="padding-top:0"><a class="pill" href="{{ route('home') }}">‹ Kembali</a><div class="tt"><b>Galpot</b><span>Galeri Potensi Desa</span></div></div>
@@ -22,13 +22,13 @@
   @else
     <div class="grid g3">
       @forelse($items as $i)
-        <div class="gc"><div class="im">@if($i->image)<img src="{{ asset('storage/'.$i->image) }}" alt="{{ $i->name }}">@else {{ $emoji[$i->type] }} @endif</div>
+        <div class="gc"><div class="im">@if($i->image)<img src="{{ asset('storage/'.$i->image) }}" alt="{{ $i->name }}">@else <span>{{ $lbl[$i->type] ?? '' }}</span> @endif</div>
           <div class="bd"><small>{{ $lbl[$i->type] }}@if($i->type!=='galeri') · <span style="color:{{ $i->availability==='habis'?'#ff9aa0':'var(--lime2)' }}">{{ $av[$i->availability][1] ?? '' }}</span>@endif</small>
             <b>{{ $i->name }}</b><p class="muted small" style="margin:0">{{ $i->description }}</p>
             @if($i->producer)<div class="small">Produsen: {{ $i->producer }}</div>@endif
             @if($i->price)<div><span class="badge">{{ $i->price }}</span></div>@endif
             @if($i->min_order)<div class="small muted">{{ $i->min_order }}</div>@endif
-            @if($i->address)<div class="small muted">📍 {{ $i->address }}</div>@endif
+            @if($i->address)<div class="small muted">{{ $i->address }}</div>@endif
             @if($i->contact)<a class="btn sm" style="margin-top:auto;align-self:flex-start" href="https://wa.me/{{ preg_replace('/\D/','',preg_replace('/^0/','62',$i->contact)) }}" target="_blank" rel="noopener">Pesan · {{ $i->contact }}</a>@endif
           </div></div>
       @empty <p class="muted">Belum ada data.</p> @endforelse

@@ -6,10 +6,10 @@
 <div class="wrap">
   @if(session('ok'))<div class="flash">{{ session('ok') }}</div>@endif
   @if(!$warga)
-    <div class="card center" style="max-width:560px;margin:0 auto 26px"><div style="font-size:2.6rem">🔒</div><h3>Masuk dengan Akun Warga</h3>
+    <div class="card center" style="max-width:560px;margin:0 auto 26px"><h3>Masuk dengan Akun Warga</h3>
       <p class="muted">Akun warga dibuat oleh perangkat desa. Hubungi kantor desa bila belum memiliki akun.</p><a class="btn" href="{{ route('login') }}">Masuk / Aktivasi Akun</a></div>
   @else
-    <div class="row-between" style="margin-bottom:12px"><span>Halo, <b>{{ auth()->user()->name }}</b> 👋</span>
+    <div class="row-between" style="margin-bottom:12px"><span>Halo, <b>{{ auth()->user()->name }}</b> </span>
       <form method="post" action="{{ route('logout') }}">@csrf<button class="btn sm ghost">Keluar</button></form></div>
     <div class="tabs">@foreach(['layanan'=>'Hub Layanan','surat'=>'E-Surat','pengaduan'=>'Pengaduan','voting'=>'Voting & Survei'] as $k=>$l)<a class="{{ $tab===$k?'on':'' }}" href="{{ route('pelayanan',['tab'=>$k]) }}">{{ $l }}</a>@endforeach</div>
   @endif
@@ -47,7 +47,7 @@
         @forelse($complaints as $c)
           <div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row-between"><b>{{ $c->title }}</b><span class="badge {{ $st[$c->status][0] }}">{{ $st[$c->status][1] }}</span></div>
             <div class="muted small">{{ $c->ticket }} · {{ $c->category }}</div>
-            @if($c->assigned_to)<div class="small">Petugas: {{ $c->assigned_to }}</div>@endif @if($c->progress_note)<div class="small">📝 {{ $c->progress_note }}</div>@endif</div>
+            @if($c->assigned_to)<div class="small">Petugas: {{ $c->assigned_to }}</div>@endif @if($c->progress_note)<div class="small">{{ $c->progress_note }}</div>@endif</div>
         @empty <p class="muted">Belum ada aduan.</p>@endforelse</div>
     </div>
 
@@ -61,7 +61,7 @@
             <form method="post" action="{{ route('voting.kirim',$p) }}">@csrf @foreach($opts as $i=>$o)<label style="font-weight:500"><input type="radio" name="option" value="{{ $i }}" required> {{ $o }}</label>@endforeach<p><button class="btn sm">Kirim suara</button></p></form>
           @else
             @foreach($opts as $i=>$o) @php $c=$p->votes->where('option_index',$i)->count(); @endphp
-              <div style="margin:10px 0"><div class="row-between small"><span>{{ $o }} {{ $mine===$i?'✔':'' }}</span><b>{{ $total?round($c/$total*100):0 }}%</b></div><div class="bar"><i style="width:{{ $total?$c/$total*100:0 }}%"></i></div></div>
+              <div style="margin:10px 0"><div class="row-between small"><span>{{ $o }} {{ $mine===$i?'':'' }}</span><b>{{ $total?round($c/$total*100):0 }}%</b></div><div class="bar"><i style="width:{{ $total?$c/$total*100:0 }}%"></i></div></div>
             @endforeach<div class="muted small">{{ $total }} suara</div>
           @endif</div>
       @empty <p class="muted">Belum ada voting.</p>@endforelse
@@ -69,11 +69,11 @@
 
   @else
     <div class="grid g3">
-      <a class="card" href="{{ route('pelayanan',['tab'=>'surat']) }}" style="color:inherit;text-decoration:none"><div style="font-size:2.2rem">📄</div><h3>E-Surat</h3><p class="muted small">Ajukan surat keterangan secara daring, pantau verifikasi hingga terbit dengan QR Code.</p></a>
-      <a class="card" href="{{ route('pelayanan',['tab'=>'pengaduan']) }}" style="color:inherit;text-decoration:none"><div style="font-size:2.2rem">📢</div><h3>Pengaduan</h3><p class="muted small">Laporkan masalah di lingkungan Anda dan pantau progres penanganannya.</p></a>
-      <a class="card" href="{{ route('pelayanan',['tab'=>'voting']) }}" style="color:inherit;text-decoration:none"><div style="font-size:2.2rem">🗳️</div><h3>Voting & Survei</h3><p class="muted small">Suara Anda menentukan arah pembangunan desa.</p></a>
+      <a class="card" href="{{ route('pelayanan',['tab'=>'surat']) }}" style="color:inherit;text-decoration:none"><h3>E-Surat</h3><p class="muted small">Ajukan surat keterangan secara daring, pantau verifikasi hingga terbit dengan QR Code.</p></a>
+      <a class="card" href="{{ route('pelayanan',['tab'=>'pengaduan']) }}" style="color:inherit;text-decoration:none"><h3>Pengaduan</h3><p class="muted small">Laporkan masalah di lingkungan Anda dan pantau progres penanganannya.</p></a>
+      <a class="card" href="{{ route('pelayanan',['tab'=>'voting']) }}" style="color:inherit;text-decoration:none"><h3>Voting & Survei</h3><p class="muted small">Suara Anda menentukan arah pembangunan desa.</p></a>
     </div>
-    <div class="card" style="margin-top:20px;background:var(--g4)"><h3>🤖 Si Deka</h3><p>Bingung mengurus sesuatu? Tanyakan pada asisten virtual kami.</p><button class="btn amber" onclick="document.getElementById('deka-btn').click()">Tanya Si Deka</button></div>
+    <div class="card" style="margin-top:20px;background:var(--g4)"><h3>Si Deka</h3><p>Bingung mengurus sesuatu? Tanyakan pada asisten virtual kami.</p><button class="btn amber" onclick="document.getElementById('deka-btn').click()">Tanya Si Deka</button></div>
   @endif
 </div>
 @endsection

@@ -67,7 +67,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const pts=@json($points);
-const icons={pemerintahan:'🏛️',pendidikan:'🏫',kesehatan:'➕',wisata:'🌴',ekonomi:'🛍️',fasilitas:'📍'};
+const icons={pemerintahan:'',pendidikan:'',kesehatan:'',wisata:'',ekonomi:'',fasilitas:''};
 if(window.L){
  const m=L.map('map').setView([{{ (float)$S('map_lat',-6.02) }},{{ (float)$S('map_lng',106.57) }}],15);
  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO'}).addTo(m);
@@ -75,7 +75,7 @@ if(window.L){
  function draw(){layer.clearLayers();const list=document.getElementById('plist');list.innerHTML='';
   pts.filter(p=>(cat==='semua'||p.category===cat)&&p.name.toLowerCase().includes(q)).forEach(p=>{
    const mk=L.marker([p.lat,p.lng]).addTo(layer).bindPopup('<b>'+p.name+'</b><br>'+(p.description||''));
-   const d=document.createElement('div');d.className='place';d.innerHTML='<span class="pi">'+(icons[p.category]||'📍')+'</span><div><b>'+p.name+'</b><div class="muted small">'+(p.description||'')+'</div></div>';
+   const d=document.createElement('div');d.className='place';d.innerHTML='<span class="pi">'+(icons[p.category]||'')+'</span><div><b>'+p.name+'</b><div class="muted small">'+(p.description||'')+'</div></div>';
    d.onclick=()=>{m.setView([p.lat,p.lng],17);mk.openPopup();window.scrollTo({top:0,behavior:'smooth'})};list.appendChild(d);});}
  document.querySelectorAll('#mchips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mchips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;draw()});
  document.getElementById('msearch').oninput=e=>{q=e.target.value.toLowerCase();draw()};

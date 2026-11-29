@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title','Pengaturan Desa')
 @section('content')
-<div class="adm-top"><h1>⚙️ Profil & Pengaturan Desa</h1></div>
+<div class="adm-top"><h1>Profil & Pengaturan Desa</h1></div>
 <form method="post" action="{{ route('admin.settings.save') }}">@csrf
 @foreach($groups as $g=>$fields)
   <div class="card" style="margin-bottom:18px;max-width:820px"><h3>{{ $g }}</h3>

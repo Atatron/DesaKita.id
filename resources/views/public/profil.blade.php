@@ -5,14 +5,14 @@
 <div class="page-head"><div class="wrap"><h1>Profil {{ $S('village_name') }}</h1><p>{{ $S('tagline') }}</p></div></div>
 <div class="wrap">
   <div class="grid g2">
-    <div class="card"><h3>📖 Sejarah Desa</h3><p>{!! nl2br(e($S('history'))) !!}</p></div>
+    <div class="card"><h3>Sejarah Desa</h3><p>{!! nl2br(e($S('history'))) !!}</p></div>
     <div class="card">
-      <h3>🎯 Visi</h3><p>{{ $S('vision') }}</p>
-      <h3 style="margin-top:20px">🧭 Misi</h3>
+      <h3>Visi</h3><p>{{ $S('vision') }}</p>
+      <h3 style="margin-top:20px">Misi</h3>
       <ol style="padding-left:20px;margin:0">@foreach(array_filter(preg_split('/\r?\n/', (string)$S('mission'))) as $m)<li>{{ $m }}</li>@endforeach</ol>
     </div>
   </div>
-  <div class="card" style="margin-top:18px"><h3>📌 Data Wilayah</h3>
+  <div class="card" style="margin-top:18px"><h3>Data Wilayah</h3>
     <div class="tbl"><table>
       <tr><th style="width:200px">Desa</th><td>{{ $S('village_name') }}</td></tr>
       <tr><th>Kecamatan</th><td>{{ $S('district') }}</td></tr>

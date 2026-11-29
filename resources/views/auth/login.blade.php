@@ -5,7 +5,7 @@
   <div class="card">
     @auth
       @if(auth()->user()->must_change_password)
-        <h2>🔑 Aktivasi Akun</h2><p class="muted">Selamat datang, <b>{{ auth()->user()->name }}</b>. Buat kata sandi baru untuk mengaktifkan akun Anda.</p>
+        <h2>Aktivasi Akun</h2><p class="muted">Selamat datang, <b>{{ auth()->user()->name }}</b>. Buat kata sandi baru untuk mengaktifkan akun Anda.</p>
         <form method="post" action="{{ route('aktivasi') }}">@csrf
           <label>Kata sandi baru (min. 8 karakter)</label><input type="password" name="password" required>@error('password')<div class="err">{{ $message }}</div>@enderror
           <label>Ulangi kata sandi</label><input type="password" name="password_confirmation" required>

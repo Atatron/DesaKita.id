@@ -14,7 +14,7 @@
       <p><button class="btn">Kirim pesan</button></p>
     </form></div>
   <div>
-    <div class="card"><h3>Kantor Desa</h3><p>📍 {{ $S('address') }}</p><p>☎ {{ $S('phone') }}<br>💬 WhatsApp {{ $S('whatsapp') }}<br>✉ {{ $S('email') }}</p><p>🕘 {{ $S('office_hours') }}</p>
+    <div class="card"><h3>Kantor Desa</h3><p>{{ $S('address') }}</p><p>{{ $S('phone') }}<br>WhatsApp {{ $S('whatsapp') }}<br>✉ {{ $S('email') }}</p><p>{{ $S('office_hours') }}</p>
       <p class="small">@if($S('instagram'))Instagram: {{ $S('instagram') }} @endif @if($S('youtube'))· YouTube: {{ $S('youtube') }}@endif</p></div>
     <div class="card" style="margin-top:18px"><h3>Kontak Darurat</h3>@foreach($contacts as $c)<div class="row-between" style="padding:5px 0"><span>{{ $c->name }}</span><b>{{ $c->phone }}</b></div>@endforeach</div>
   </div>

@@ -2,7 +2,7 @@
 @section('title',$cfg['title'])
 @section('content')
 @php $enumLabels=[]; foreach($cfg['fields'] as $n=>$f) if($f[0]==='select') $enumLabels[$n]=$f['options']; @endphp
-<div class="adm-top"><h1>{{ $cfg['icon'] }} {{ $cfg['title'] }}</h1>
+<div class="adm-top"><h1>{{ $cfg['title'] }}</h1>
   <div class="inline"><form class="inline" method="get"><input type="text" name="q" value="{{ request('q') }}" placeholder="Cari…"><button class="btn sm sec">Cari</button></form>
   <a class="btn sm" href="{{ route('admin.crud.create',$cfg['key']) }}">+ Tambah</a></div></div>
 <div class="card tbl"><table><thead><tr>@foreach($cfg['columns'] as $l)<th>{{ $l }}</th>@endforeach<th></th></tr></thead><tbody>

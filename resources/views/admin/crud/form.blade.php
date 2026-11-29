@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title',$cfg['title'])
 @section('content')
-<div class="adm-top"><h1>{{ $cfg['icon'] }} {{ $row ? 'Ubah' : 'Tambah' }} — {{ $cfg['title'] }}</h1><a class="btn sm ghost" href="{{ route('admin.crud.index',$cfg['key']) }}">← Kembali</a></div>
+<div class="adm-top"><h1>{{ $row ? 'Ubah' : 'Tambah' }} — {{ $cfg['title'] }}</h1><a class="btn sm ghost" href="{{ route('admin.crud.index',$cfg['key']) }}">← Kembali</a></div>
 <div class="card" style="max-width:760px">
 <form method="post" enctype="multipart/form-data" action="{{ $row ? route('admin.crud.update',[$cfg['key'],$row->id]) : route('admin.crud.store',$cfg['key']) }}">@csrf @if($row)@method('PUT')@endif
 @foreach($cfg['fields'] as $name=>$f)
