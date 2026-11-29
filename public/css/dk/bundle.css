@@ -127,3 +127,80 @@
 .dk-only-light { display: none !important; }
 [data-theme="light"] .dk-only-dark { display: none !important; }
 [data-theme="light"] .dk-only-light { display: revert !important; }
+
+/* Full-screen layout: fluid gutters, no fixed max-width; type and tiles scale with the viewport */
+.dk { --gutter: clamp(20px, 4.5vw, 120px); }
+.dk-wrap { padding-inline: var(--gutter); width: 100%; }
+.dk-topnav { padding: 0 var(--gutter); height: clamp(64px, 4.6vw, 88px); }
+.dk-topnav nav a { font-size: clamp(14px, .95vw, 18px); height: clamp(38px, 2.6vw, 48px); padding: 0 clamp(12px, 1.1vw, 22px); }
+.dk-brand img.mark { height: clamp(24px, 1.7vw, 32px); }
+.dk-brand img.word { height: clamp(18px, 1.25vw, 24px); }
+.dk-display-fluid { margin: 0; font: 500 clamp(44px, 4.4vw, 112px)/1.04 var(--font-sans); letter-spacing: -.03em; }
+.dk-lead { margin: 0; font: 400 clamp(16px, 1.15vw, 22px)/1.5 var(--font-sans); color: var(--ink-muted); }
+.dk-tile { min-height: clamp(236px, 16vw, 360px); padding: clamp(20px, 1.5vw, 32px); }
+.dk-tile h3 { font-size: clamp(22px, 1.6vw, 32px); line-height: 1.25; }
+.dk-tile p { font-size: clamp(14px, .9vw, 17px); line-height: 1.45; }
+.dk-tile .art svg.i { width: clamp(52px, 3.8vw, 84px); height: clamp(52px, 3.8vw, 84px); }
+.dk-tile .num { font-size: clamp(48px, 3.6vw, 80px); }
+.dk-tile--wide { min-height: clamp(196px, 12vw, 280px); }
+.dk-tile--wide .art svg.i { width: clamp(170px, 13vw, 280px); height: clamp(170px, 13vw, 280px); }
+.dk-grid-fluid { display: grid; gap: clamp(14px, 1.2vw, 24px); }
+
+/* Person card: the Struktur portrait */
+.dk-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(14px, 1.4vw, 28px); }
+.dk-person { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-neutral); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.dk-person__photo { position: relative; aspect-ratio: 4 / 4.4; background: radial-gradient(70% 60% at 50% 35%, #d9d9d9 0%, #5a5a5a 70%, #1c1c1c 100%); }
+.dk-person__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); display: block; }
+.dk-person__initial { position: absolute; inset: 0; display: grid; place-items: center; font: 500 clamp(96px, 7vw, 160px)/1 var(--font-sans); color: var(--accent-text); background: var(--surface-neutral); }
+.dk-person__seen { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 6px 14px; border-radius: var(--radius-pill); background: #000000a6; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 400 clamp(12px, .8vw, 15px)/1 var(--font-sans); color: #ffffff; white-space: nowrap; }
+.dk-person__seen em { font-style: normal; color: #b7f900; }
+.dk-person__name { margin: 12px; padding: clamp(14px, 1vw, 20px); border-radius: calc(var(--radius-xl) - 10px); background: var(--fill-soft); border: 1px solid var(--line); text-align: center; }
+.dk-person__name b { display: block; font: 500 clamp(18px, 1.3vw, 26px)/1.25 var(--font-sans); }
+.dk-person__name span { display: block; margin-top: 4px; font: 400 clamp(14px, .95vw, 18px)/1.3 var(--font-sans); color: var(--accent-text); }
+.dk-person--lead { border-color: var(--lime); }
+.dk-person--lead .dk-person__photo img { filter: none; }
+.dk-person--lead .dk-person__name { background: var(--forest); border-color: transparent; }
+.dk-person--lead .dk-person__name span { color: var(--lime); }
+.dk-dock { position: sticky; bottom: 24px; display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+.dk-dock > * { pointer-events: auto; }
+
+/* Controls scale with the screen too */
+.dk-btn { height: clamp(44px, 2.9vw, 60px); padding: 0 clamp(22px, 1.6vw, 34px); font-size: clamp(15px, .95vw, 19px); }
+.dk-btn--sm { height: clamp(34px, 2.2vw, 46px); padding: 0 clamp(16px, 1.1vw, 24px); font-size: clamp(13px, .82vw, 16px); }
+.dk-visit .dk-btn { height: clamp(36px, 2.4vw, 50px); padding: 0 clamp(28px, 2vw, 42px); font-size: clamp(14px, .9vw, 18px); }
+.dk-knob { width: clamp(36px, 2.4vw, 50px); height: clamp(36px, 2.4vw, 50px); }
+.dk-knob svg.i { width: clamp(18px, 1.15vw, 24px); height: clamp(18px, 1.15vw, 24px); }
+.dk-back { height: clamp(38px, 2.5vw, 52px); padding: 0 clamp(24px, 1.7vw, 34px); font-size: clamp(15px, 1vw, 19px); }
+.dk-pin { width: clamp(46px, 3vw, 62px); height: clamp(46px, 3vw, 62px); }
+.dk-pin svg.i { width: clamp(22px, 1.4vw, 28px); height: clamp(22px, 1.4vw, 28px); }
+.dk-info b { font-size: clamp(17px, 1.15vw, 23px); line-height: 1.3; }
+.dk-info small { font-size: clamp(14px, .9vw, 18px); line-height: 1.45; }
+.dk-info__foot { font-size: clamp(14px, .9vw, 18px); }
+.dk-seg { padding: clamp(5px, .35vw, 7px); }
+.dk-seg button { min-width: clamp(150px, 9.5vw, 210px); height: clamp(60px, 3.9vw, 80px); font-size: clamp(16px, 1.05vw, 20px); }
+.dk-seg button svg.i { width: clamp(18px, 1.2vw, 24px); height: clamp(18px, 1.2vw, 24px); }
+.dk-tile p { max-width: 38ch; }
+/* Person photo: fixed frame regardless of the image's own size */
+.dk-person__photo { overflow: hidden; }
+.dk-person__photo img { position: absolute; inset: 0; }
+.dk-person__photo { aspect-ratio: 1 / 1.02; }
+.dk-display-fluid { font-size: clamp(44px, 4vw, 100px); }
+/* Admin surfaces scale with the screen */
+.dk-shell { grid-template-columns: clamp(248px, 15vw, 320px) 1fr; }
+.dk-main { padding: clamp(20px, 1.4vw, 32px) clamp(24px, 1.8vw, 40px) 40px; gap: clamp(14px, 1vw, 22px); }
+.dk-nav a { height: clamp(40px, 2.6vw, 52px); font-size: clamp(14px, .95vw, 18px); }
+.dk-nav a svg.i { width: clamp(18px, 1.1vw, 22px); height: clamp(18px, 1.1vw, 22px); }
+.dk-nav p, .dk-me span { font-size: clamp(13px, .8vw, 16px); }
+.dk-me b { font-size: clamp(14px, .9vw, 17px); }
+.dk-me img { width: clamp(40px, 2.5vw, 52px); height: clamp(40px, 2.5vw, 52px); }
+.dk-panel { padding: clamp(22px, 1.6vw, 34px); }
+.dk-panel__head h2 { font-size: clamp(20px, 1.35vw, 28px); line-height: 1.3; }
+.dk-panel__head a { font-size: clamp(14px, .9vw, 18px); }
+.dk-table { font-size: clamp(14px, .9vw, 18px); line-height: 1.4; }
+.dk-table th { font-size: clamp(13px, .8vw, 16px); }
+.dk-table td { padding-block: clamp(14px, 1vw, 22px); }
+.dk-status { font-size: clamp(13px, .85vw, 17px); }
+.dk-rows b { font-size: clamp(15px, .95vw, 19px); line-height: 1.35; }
+.dk-rows span { font-size: clamp(13px, .82vw, 16px); }
+.dk-h1-fluid { margin: 0; font: 500 clamp(36px, 2.6vw, 60px)/1.12 var(--font-sans); letter-spacing: -.02em; }
+

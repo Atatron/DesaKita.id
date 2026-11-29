@@ -15,10 +15,10 @@
 @endphp
 <section class="dk-photo dk-hero" style="--photo:url({{ asset('img/dk/aerial-marga-mulya.jpg') }})">
   <div>
-    <h1>Selamat {{ $sapa }},<br>{{ $u->name }}</h1>
-    <p>{{ $waiting>0 ? "Ada $waiting hal yang menunggu keputusan Anda hari ini." : 'Tidak ada yang menunggu keputusan Anda hari ini.' }}</p>
+    <h1 class="dk-h1-fluid">Selamat {{ $sapa }},<br>{{ $u->name }}</h1>
+    <p class="dk-lead" style="margin-top:10px">{{ $waiting>0 ? "Ada $waiting hal yang menunggu keputusan Anda hari ini." : 'Tidak ada yang menunggu keputusan Anda hari ini.' }}</p>
   </div>
-  <div class="dk-glass dk-info">
+  <div class="dk-glass dk-info" style="width:clamp(400px,26vw,600px);max-width:100%">
     <div class="dk-info__top"><span class="dk-pin">@include('partials.aicon',['n'=>'pin'])</span>
       <div><b>{{ $S('village_name') }}, {{ \Illuminate\Support\Str::of($S('regency'))->replace('Kabupaten ','') }}</b>
       <small>@include('partials.aicon',['n'=>'clock'])Kantor desa buka {{ $S('office_hours') }}</small></div></div>

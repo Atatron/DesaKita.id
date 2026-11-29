@@ -9,7 +9,7 @@
   $belanja=$budgets->where('type','belanja'); $pend=$budgets->where('type','pendapatan');
   $tot=$belanja->sum('planned'); $real=$belanja->sum('realized');
 @endphp
-<div class="shell">
+<div class="shell dk">
   <div class="phead"><a class="pill" href="{{ route('home') }}">‹ Kembali</a><div class="tt"><b>Pemerintahan Desa</b><span>{{ $sub }}</span></div></div>
   <div class="hero-t"><span class="chip">{{ $S('village_name') ? str_replace('Desa ','',$S('village_name')) : '' }}</span>
     @if($tab==='dana')<h1>Dana Desa untuk <em>Kemajuan Bersama</em></h1>
@@ -17,12 +17,13 @@
     @else<h1>Ciptakan Desa Maju <em>Bersama Kami</em></h1><p>Berikut adalah struktur pemerintahan desa yang berlaku</p>@endif</div>
 
   @if($tab==='struktur')
-    <div class="car">
+    <section class="dk dk-people">
       @foreach($officials as $k=>$o)
-        <div class="of {{ $k===0?'first':'' }}"><div class="ph">@if($o->photo_url)<img src="{{ $o->photo_url }}" alt="{{ $o->name }}">@else<b>{{ mb_substr($o->name,0,1) }}</b>@endif</div>
-          <div class="info"><span class="on2">{!! $o->last_active_at ? 'Online <em>'.e($o->last_active_at->diffForHumans(null,true)).' lalu</em>' : 'Online' !!}</span><div class="nm"><b>{{ $o->name }}</b><span>{{ $o->position }}</span></div></div></div>
+        <div class="dk-person {{ $k===0?'dk-person--lead':'' }}"><div class="dk-person__photo">@if($o->photo_url)<img src="{{ $o->photo_url }}" alt="{{ $o->name }}">@else<span class="dk-person__initial">{{ mb_substr($o->name,0,1) }}</span>@endif
+          <span class="dk-person__seen">{!! $o->last_active_at ? 'Online <em>'.e($o->last_active_at->diffForHumans(null,true)).' lalu</em>' : 'Online' !!}</span></div>
+          <div class="dk-person__name"><b>{{ $o->name }}</b><span>{{ $o->position }}</span></div></div>
       @endforeach
-    </div>
+    </section>
     <p class="center muted small">Waktu “Online” adalah log aktif terakhir aparatur di CMS desa.</p>
 
   @elseif($tab==='dana')

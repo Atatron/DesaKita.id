@@ -146,3 +146,30 @@ h1,h2,h3,.page-head h1{letter-spacing:-.02em}
 .page-head h1,.dk-h1{font-size:56px;line-height:60px;font-weight:500}
 .page-head p{font-size:18px;line-height:26px}
 @media(max-width:860px){.page-head h1,.dk-h1{font-size:38px;line-height:44px}}
+
+/* === Layar penuh: gutter cair, tanpa lebar maksimum; ukuran mengikuti lebar layar (mengikuti sistem desain) === */
+:root{--gutter:clamp(20px,4.5vw,120px)}
+html{font-size:clamp(16px,.5vw + 8.8px,22px)}
+.wrap,.shell{width:100%;max-width:none;padding-inline:var(--gutter)}
+.wrap .wrap{padding-inline:0}
+.top .in{height:clamp(64px,4.6vw,88px)}
+nav.main a{font-size:clamp(14px,.95vw,18px);padding-inline:clamp(12px,1.1vw,22px)}
+.brand img{height:clamp(24px,1.8vw,34px)}
+.page-head h1,.dk-h1{font-size:clamp(44px,4vw,100px);line-height:1.04;letter-spacing:-.03em}
+.page-head p,.dk-lead{font-size:clamp(16px,1.15vw,22px);line-height:1.5}
+.dk-tile{min-height:clamp(236px,16vw,360px);padding:clamp(20px,1.5vw,32px)}
+.dk-tile h3{font-size:clamp(22px,1.6vw,32px)}
+.dk-tile p{font-size:clamp(14px,.9vw,17px);max-width:38ch}
+.dk-grid3{gap:clamp(14px,1.2vw,24px)}
+.dk-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr);gap:clamp(20px,3vw,72px);align-items:end;margin:clamp(12px,1.6vw,36px) 0 clamp(8px,1vw,20px)}
+.dk-head .dk-login{margin:0;flex-direction:column;align-items:flex-start}
+@media(max-width:860px){.dk-head{grid-template-columns:1fr}}
+.hero-t h1{font-size:clamp(44px,4vw,100px)!important;line-height:1.04;letter-spacing:-.03em}
+.hero-t .chip{font-size:clamp(15px,1.05vw,20px);padding:clamp(8px,.6vw,12px) clamp(22px,1.6vw,32px)}
+.hero-t p{font-size:clamp(16px,1.15vw,22px);color:var(--ink-muted)}
+.phead .tt b{font-size:clamp(18px,1.3vw,26px)}.phead .tt span{font-size:clamp(14px,1vw,19px)}
+.seg a{font-size:clamp(15px,1.05vw,20px);padding:clamp(11px,.9vw,18px) clamp(20px,1.6vw,34px)}
+.dk-people{padding:clamp(16px,1.4vw,28px) 0}
+.pill{font-size:clamp(15px,1vw,19px)}
+.card h3,.card h2{font-size:clamp(1.1rem,1.3vw,1.6rem)}
+.chips2 button,.chips2 a{font-size:clamp(14px,.9vw,18px);padding:clamp(8px,.6vw,12px) clamp(18px,1.3vw,28px)}

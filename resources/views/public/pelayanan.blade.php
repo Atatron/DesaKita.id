@@ -2,12 +2,16 @@
 @section('title','Pelayanan')
 @section('content')
 @php $tab = request('tab','layanan'); $st=['diajukan'=>['amber','Diajukan'],'perlu_revisi'=>['red','Perlu revisi'],'diverifikasi'=>['blue','Menunggu TTE'],'terbit'=>['','Terbit'],'diterima'=>['gray','Diterima'],'diproses'=>['amber','Diproses'],'selesai'=>['','Selesai']]; @endphp
-<div class="page-head dk"><div class="wrap"><h1 class="dk-h1">Pelayanan Warga</h1><p class="dk-lead">Ajukan e-surat, sampaikan pengaduan, dan ikut voting, kapan saja.</p></div></div>
-<div class="wrap">
+
+<div class="wrap dk">
+<div class="dk-head"><div><h1 class="dk-h1">Pelayanan Warga</h1><p class="dk-lead" style="margin-top:14px">Ajukan e-surat, sampaikan pengaduan, dan ikut voting, kapan saja.</p></div>
+@if(!$warga)
+    <div class="dk-glass dk-info dk-login"><div class="dk-info__top"><span class="dk-pin">@include('partials.aicon',['n'=>'person'])</span><div><b>Masuk dengan Akun Warga</b><small>Akun warga dibuat oleh perangkat desa. Hubungi kantor desa bila belum memiliki akun.</small></div></div>
+      <a class="dk-btn dk-btn--primary" href="{{ route('login') }}">Masuk / Aktivasi Akun</a></div>
+@endif
+</div>
   @if(session('ok'))<div class="flash">{{ session('ok') }}</div>@endif
   @if(!$warga)
-    <div class="dk dk-glass dk-info dk-login"><div class="dk-info__top"><span class="dk-pin">@include('partials.aicon',['n'=>'person'])</span><div><b>Masuk dengan Akun Warga</b><small>Akun warga dibuat oleh perangkat desa. Hubungi kantor desa bila belum memiliki akun.</small></div></div>
-      <a class="dk-btn dk-btn--primary" href="{{ route('login') }}">Masuk / Aktivasi Akun</a></div>
   @else
     <div class="row-between" style="margin-bottom:12px"><span>Halo, <b>{{ auth()->user()->name }}</b> </span>
       <form method="post" action="{{ route('logout') }}">@csrf<button class="btn sm ghost">Keluar</button></form></div>
