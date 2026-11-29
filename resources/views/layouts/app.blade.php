@@ -47,9 +47,9 @@
 
 
 
-<button id="deka-btn" aria-label="Si Deka, asisten virtual"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.3A8 8 0 1 1 21 12z"/></svg></button>
+<button id="deka-btn" aria-label="Si Deka, asisten virtual"><img src="{{ asset('img/si-deka.png') }}" alt="Si Deka" width="48" height="48"></button>
 <div id="deka" role="dialog" aria-label="Si Deka">
-  <header><span>Si Deka · Asisten Desa</span><button style="background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer" id="deka-x">✕</button></header>
+  <header><span class="deka-ttl"><img src="{{ asset('img/si-deka.png') }}" alt="" width="30" height="30">Si Deka · Asisten Desa</span><button style="background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer" id="deka-x">✕</button></header>
   <div class="log" id="deka-log">
     <div class="msg bot">Halo! Saya Si Deka. Tanyakan soal layanan, surat, pengaduan, atau kabar desa.
       <div class="chips"><button>Cara mengurus surat</button><button>Jam pelayanan</button><button>Agenda terdekat</button><button>Berita terbaru</button></div></div>

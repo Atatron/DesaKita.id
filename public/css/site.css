@@ -173,3 +173,11 @@ nav.main a{font-size:clamp(14px,.95vw,18px);padding-inline:clamp(12px,1.1vw,22px
 .pill{font-size:clamp(15px,1vw,19px)}
 .card h3,.card h2{font-size:clamp(1.1rem,1.3vw,1.6rem)}
 .chips2 button,.chips2 a{font-size:clamp(14px,.9vw,18px);padding:clamp(8px,.6vw,12px) clamp(18px,1.3vw,28px)}
+
+/* Si Deka mascot */
+#deka-btn{padding:0;overflow:hidden;display:grid;place-items:center;background:var(--lime)}
+#deka-btn img{width:46px;height:46px;object-fit:contain;display:block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+#deka-btn:hover img{transform:scale(1.12) rotate(-6deg)}
+#deka header .deka-ttl{display:flex;align-items:center;gap:10px}
+#deka header .deka-ttl img{width:30px;height:30px;object-fit:contain}
+.dk-tile .art--mascot img{height:100%;max-height:120px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}

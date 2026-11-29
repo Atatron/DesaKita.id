@@ -84,7 +84,7 @@
       <a class="dk-glass dk-tile" href="{{ route('pelayanan',['tab'=>$tb]) }}"><h3>{{ $tt }}</h3><p>{{ $dd }}</p><span class="art">@include('partials.aicon',['n'=>$ic])</span><span class="dk-visit"><span class="dk-btn dk-btn--pill">Kunjungi</span><span class="dk-knob">@include('partials.aicon',['n'=>'arrow'])</span></span></a>
       @endforeach
     </section>
-    <a class="dk-glass dk-tile dk-tile--wide" href="#" onclick="document.getElementById('deka-btn').click();return false"><h3>Si Deka</h3><p>Bingung mengurus sesuatu? Tanyakan pada asisten virtual kami.</p><span class="art">@include('partials.aicon',['n'=>'bot'])</span><span class="dk-visit"><span class="dk-btn dk-btn--pill">Tanya sekarang</span><span class="dk-knob">@include('partials.aicon',['n'=>'arrow'])</span></span></a>
+    <a class="dk-glass dk-tile dk-tile--wide" href="#" onclick="document.getElementById('deka-btn').click();return false"><h3>Si Deka</h3><p>Bingung mengurus sesuatu? Tanyakan pada asisten virtual kami.</p><span class="art art--mascot"><img src="{{ asset('img/si-deka.png') }}" alt="Si Deka"></span><span class="dk-visit"><span class="dk-btn dk-btn--pill">Tanya sekarang</span><span class="dk-knob">@include('partials.aicon',['n'=>'arrow'])</span></span></a>
     </div>
   @endif
 </div>
