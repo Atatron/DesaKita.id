@@ -21,7 +21,7 @@ return [
     'resources' => [
 
         'officials' => [
-            'model' => \App\Models\Official::class, 'title' => 'Struktur Aparatur', 'icon' => '', 'roles' => $super,
+            'model' => \App\Models\Official::class, 'title' => 'Struktur Aparatur', 'icon' => 'users', 'roles' => $super,
             'order' => ['sort_order', 'asc'],
             'columns' => ['name' => 'Nama', 'position' => 'Jabatan', 'is_active' => 'Aktif', 'last_active_at' => 'Terakhir Aktif'],
             'fields' => [
@@ -35,7 +35,7 @@ return [
         ],
 
         'budgets' => [
-            'model' => \App\Models\Budget::class, 'title' => 'APBDes', 'icon' => '', 'roles' => $super,
+            'model' => \App\Models\Budget::class, 'title' => 'APBDes', 'icon' => 'wallet', 'roles' => $super,
             'order' => ['year', 'desc'],
             'columns' => ['year' => 'Tahun', 'type' => 'Jenis', 'description' => 'Uraian', 'planned' => 'Anggaran (Rp)', 'realized' => 'Realisasi (Rp)'],
             'fields' => [
@@ -49,7 +49,7 @@ return [
         ],
 
         'aid_programs' => [
-            'model' => \App\Models\AidProgram::class, 'title' => 'Data Bansos', 'icon' => '', 'roles' => $super,
+            'model' => \App\Models\AidProgram::class, 'title' => 'Data Bansos', 'icon' => 'heart', 'roles' => $super,
             'columns' => ['name' => 'Program', 'period' => 'Periode', 'recipients' => 'Penerima', 'amount_per_recipient' => 'Nominal/KPM'],
             'fields' => [
                 'name' => ['text', 'Nama program', 'required' => true],
@@ -61,7 +61,7 @@ return [
         ],
 
         'statistics' => [
-            'model' => \App\Models\Statistic::class, 'title' => 'Data Infografis', 'icon' => '', 'roles' => $super,
+            'model' => \App\Models\Statistic::class, 'title' => 'Data Infografis', 'icon' => 'chart', 'roles' => $super,
             'order' => ['category', 'asc'],
             'columns' => ['category' => 'Kategori', 'year' => 'Tahun', 'label' => 'Label', 'value' => 'Nilai', 'unit' => 'Satuan'],
             'fields' => [
@@ -75,7 +75,7 @@ return [
         ],
 
         'news' => [
-            'model' => \App\Models\News::class, 'title' => 'Berita Desa', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\News::class, 'title' => 'Berita Desa', 'icon' => 'news', 'roles' => $staff,
             'order' => ['published_at', 'desc'],
             'columns' => ['title' => 'Judul', 'category' => 'Kategori', 'is_published' => 'Terbit', 'published_at' => 'Tanggal'],
             'fields' => [
@@ -90,7 +90,7 @@ return [
         ],
 
         'events' => [
-            'model' => \App\Models\Event::class, 'title' => 'Kalender Agenda', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\Event::class, 'title' => 'Kalender Agenda', 'icon' => 'cal', 'roles' => $staff,
             'order' => ['event_date', 'desc'],
             'columns' => ['title' => 'Agenda', 'event_date' => 'Tanggal', 'type' => 'Jenis', 'location' => 'Lokasi'],
             'fields' => [
@@ -105,7 +105,7 @@ return [
         ],
 
         'emergency_contacts' => [
-            'model' => \App\Models\EmergencyContact::class, 'title' => 'Kontak Darurat', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\EmergencyContact::class, 'title' => 'Kontak Darurat', 'icon' => 'phone', 'roles' => $staff,
             'order' => ['sort_order', 'asc'],
             'columns' => ['name' => 'Nama', 'phone' => 'Telepon', 'note' => 'Catatan'],
             'fields' => [
@@ -117,7 +117,7 @@ return [
         ],
 
         'faqs' => [
-            'model' => \App\Models\Faq::class, 'title' => 'Basis Pengetahuan Si Deka', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\Faq::class, 'title' => 'Basis Pengetahuan Si Deka', 'icon' => 'bot', 'roles' => $staff,
             'columns' => ['question' => 'Pertanyaan', 'keywords' => 'Kata kunci'],
             'fields' => [
                 'question' => ['text', 'Pertanyaan', 'required' => true],
@@ -127,7 +127,7 @@ return [
         ],
 
         'showcases' => [
-            'model' => \App\Models\Showcase::class, 'title' => 'Galpot (Wisata, UMKM, Supplier, Galeri)', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\Showcase::class, 'title' => 'Galpot (Wisata, UMKM, Supplier, Galeri)', 'icon' => 'mountain', 'roles' => $staff,
             'columns' => ['type' => 'Jenis', 'name' => 'Nama', 'producer' => 'Produsen', 'availability' => 'Stok', 'status' => 'Status'],
             'fields' => [
                 'type' => ['select', 'Jenis', 'required' => true, 'options' => ['wisata' => 'Galeri Wisata', 'umkm' => 'UMKM', 'supplier' => 'Supplier', 'galeri' => 'Galeri Kegiatan']],
@@ -145,7 +145,7 @@ return [
         ],
 
         'crop_infos' => [
-            'model' => \App\Models\CropInfo::class, 'title' => 'Info Tanam-Panen', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\CropInfo::class, 'title' => 'Info Tanam-Panen', 'icon' => 'wheat', 'roles' => $staff,
             'columns' => ['commodity' => 'Komoditas', 'planting_period' => 'Masa Tanam', 'harvest_period' => 'Masa Panen', 'area' => 'Luas'],
             'fields' => [
                 'commodity' => ['text', 'Komoditas', 'required' => true],
@@ -157,7 +157,7 @@ return [
         ],
 
         'map_points' => [
-            'model' => \App\Models\MapPoint::class, 'title' => 'Moderasi Peta Desa', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\MapPoint::class, 'title' => 'Moderasi Peta Desa', 'icon' => 'pin', 'roles' => $staff,
             'columns' => ['name' => 'Lokasi', 'category' => 'Kategori', 'lat' => 'Lat', 'lng' => 'Lng', 'status' => 'Status'],
             'fields' => [
                 'name' => ['text', 'Nama lokasi', 'required' => true],
@@ -170,7 +170,7 @@ return [
         ],
 
         'polls' => [
-            'model' => \App\Models\Poll::class, 'title' => 'Voting & Survei Warga', 'icon' => '', 'roles' => $super,
+            'model' => \App\Models\Poll::class, 'title' => 'Voting & Survei Warga', 'icon' => 'vote', 'roles' => $super,
             'columns' => ['question' => 'Pertanyaan', 'is_open' => 'Dibuka'],
             'fields' => [
                 'question' => ['text', 'Pertanyaan / topik', 'required' => true],
@@ -181,7 +181,7 @@ return [
         ],
 
         'warga' => [
-            'model' => \App\Models\User::class, 'title' => 'Akun Warga', 'icon' => '', 'roles' => $staff,
+            'model' => \App\Models\User::class, 'title' => 'Akun Warga', 'icon' => 'id', 'roles' => $staff,
             'scope' => ['role' => 'warga'], 'defaults' => ['role' => 'warga', 'must_change_password' => true],
             'columns' => ['name' => 'Nama', 'nik' => 'NIK', 'phone' => 'Telepon', 'is_active' => 'Aktif', 'last_login_at' => 'Login Terakhir'],
             'fields' => [
@@ -194,7 +194,7 @@ return [
         ],
 
         'admins' => [
-            'model' => \App\Models\User::class, 'title' => 'Manajemen Admin', 'icon' => '', 'roles' => $super,
+            'model' => \App\Models\User::class, 'title' => 'Manajemen Admin', 'icon' => 'lock', 'roles' => $super,
             'scope' => ['role' => 'admin'], 'defaults' => ['role' => 'admin'],
             'columns' => ['name' => 'Nama', 'email' => 'Email / NIP', 'is_active' => 'Aktif', 'last_login_at' => 'Login Terakhir'],
             'fields' => [

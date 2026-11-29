@@ -1,0 +1,149 @@
+/* DesaKita — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg-000: #000000; /* Base ground: admin shell, behind the photo, the Dana Desa screen. */
+  --bg-100: #060a05; /* Page background for app and admin content areas. */
+  --surface-100: #09150f; /* Solid card where there is no photo behind (charcoal-green). Prefer glass over photos. */
+  --surface-200: #101e16; /* Raised or hovered card, table header rows, input fill. */
+  --surface-300: #182a1f; /* Pressed state, progress track on green cards, icon wells. */
+  --surface-neutral: #141414; /* Neutral charcoal card used on the Dana Desa budget panels. */
+  --glass: #0a0f0ba8; /* Tiles, info cards and panels laid over the photo ground, with a 20px backdrop blur. Sampled from the home-screen tiles. */
+  --scrim: #00000085; /* Layer over the aerial photo so text stays readable. Keep the photo visible but quiet. */
+  --fill-soft: #ffffff14; /* Fill of the 'Kunjungi' and 'Kembali' pills, and nav hover. */
+  --fill-strong: #ffffff26; /* Pill hover, progress track. */
+  --knob: #ffffff; /* The solid arrow circle beside 'Kunjungi'. */
+  --on-knob: #000000; /* Arrow inside the knob. */
+  --line: #ffffff1f; /* 1px card and chip borders, dividers between list rows. */
+  --line-strong: #ffffff3d; /* Outline buttons, secondary chip borders, focus-adjacent edges. */
+  --ink: #ffffff; /* Primary text and numbers on bg-100 / surface-100. */
+  --ink-muted: #b5beac; /* Secondary text: subtitles, meta lines, nav items at rest. 9:1 on surface-100 dark. */
+  --ink-subtle: #7d8874; /* Captions, timestamps, disclaimers ('Data ilustrasi'). 4.7:1 on surface-100 dark; keep at 12px+. */
+  --lime: #b7f900; /* THE brand accent. Fills: active chip, primary button, active nav, progress fill, key numbers' highlight word. Never as body text on light. */
+  --lime-hover: #c9ff33; /* Hover on lime fills. */
+  --on-lime: #0b1600; /* Text and icons on lime fills (14:1). */
+  --accent-text: #b7f900; /* Lime-coloured TEXT: overline categories (KEGIATAN, LAYANAN), percentages, 'Lihat semua' links, the second line of a headline. */
+  --forest: #1b3b01; /* Logo green. Brand blocks, splash screens, the logo on light grounds. */
+  --olive: #506d00; /* Glow colour for gradient heroes (fades to bg-000), like the Pemerintahan and Dana Desa screens. */
+  --warning: #f5b83d; /* Waiting states: 'diajukan', 'menunggu TTE'. */
+  --danger: #ff7a66; /* Rejected, overdue, destructive actions. */
+  --info: #8fc8ff; /* In-progress states: 'diproses', 'diverifikasi'. */
+  --focus: #b7f900; /* 2px focus ring, offset 2px. */
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset; /* Cards. Dark relies on borders, not drop shadows. */
+}
+[data-theme="light"] {
+  --bg-000: #e9eddf;
+  --bg-100: #f4f6ef;
+  --surface-100: #ffffff;
+  --surface-200: #f0f3e8;
+  --surface-300: #e3e8d6;
+  --surface-neutral: #ffffff;
+  --glass: #ffffffc7;
+  --scrim: #f4f6efbf;
+  --fill-soft: #0e1a080d;
+  --fill-strong: #0e1a081a;
+  --knob: #0e1a08;
+  --on-knob: #ffffff;
+  --line: #0e1a0824;
+  --line-strong: #0e1a0847;
+  --ink: #0e1a08;
+  --ink-muted: #4c5a44;
+  --ink-subtle: #6b7763;
+  --lime: #b7f900;
+  --lime-hover: #a6e400;
+  --on-lime: #0b1600;
+  --accent-text: #3d6b00;
+  --forest: #1b3b01;
+  --olive: #cfe59a;
+  --warning: #8a5a00;
+  --danger: #b42318;
+  --info: #175cd3;
+  --focus: #3d6b00;
+  --shadow-card: 0 1px 2px rgba(14,26,8,0.06), 0 8px 24px rgba(14,26,8,0.06);
+}
+:root {
+  --space-1: 4px; /* Icon-to-text in badges. */
+  --space-2: 8px; /* Gap between chips; label to value. */
+  --space-3: 12px; /* Gap between list rows; chip horizontal padding. */
+  --space-4: 16px; /* Card padding (compact), grid gap. */
+  --space-5: 20px; /* Card padding (default). */
+  --space-6: 24px; /* Card padding (large), gap between page sections. */
+  --space-8: 32px; /* Page gutter on desktop. */
+  --space-12: 48px; /* Hero vertical rhythm. */
+  --radius-sm: 10px; /* Thumbnails inside list rows, small icon wells. */
+  --radius-md: 16px; /* List rows, inputs inside cards, nav items. */
+  --radius-lg: 24px; /* Thumbnails and inner cards. */
+  --radius-xl: 28px; /* Tiles, info cards, panels: the home-screen card radius. */
+  --radius-pill: 999px; /* Chips, buttons, search field, badges, segmented tab bar. */
+  --font-sans: Inter, "SF Pro Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display: 500 56px/60px var(--font-sans); /* Page headline on public pages. Medium weight, never bold. */
+  --text-numeric-xl: 500 56px/56px var(--font-sans); /* Headline figures in tiles and the Dana Desa card. */
+  --text-h1: 500 40px/46px var(--font-sans); /* Greeting and page titles in the CMS. */
+  --text-h2: 500 20px/26px var(--font-sans); /* Section and card titles. */
+  --text-title: 500 24px/30px var(--font-sans); /* Tile titles, as on the home screen. */
+  --text-body: 400 15px/22px var(--font-sans); /* Paragraphs and descriptions. */
+  --text-label: 400 13px/18px var(--font-sans); /* Chips, buttons (small), nav, table headers. */
+  --text-caption: 400 12px/16px var(--font-sans); /* Meta, timestamps, disclaimers. */
+  --text-category: 500 12px/16px var(--font-sans); /* Lime category word above a news title. Only in news lists, never as a decoration on every card. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.numeric-xl {
+  font-family: var(--font-sans);
+  font-size: 56px;
+  line-height: 56px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.category {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

@@ -11,18 +11,42 @@ class OperationsController extends Controller
 {
     public function dashboard(Request $request)
     {
+        $user = $request->user();
+        $super = $user->isSuperAdmin();
+        $letterStatus = $super ? 'diverifikasi' : 'diajukan';
+
+        $letters = Letter::with('user')->where('status', $letterStatus)->oldest()->limit(6)->get();
+        $complaints = Complaint::with('user')->where('status', '!=', 'selesai')->latest()->limit(6)->get();
+        $queue = $letters->map(fn ($l) => [
+            'title' => $l->type, 'who' => $l->user->name, 'kind' => 'E-Surat',
+            'status' => $super ? 'Menunggu TTE' : 'Diajukan', 'tone' => 'waiting',
+            'btn' => $super ? 'Tanda tangani' : 'Verifikasi', 'primary' => $super,
+            'url' => route('admin.letters', ['status' => $letterStatus]),
+        ])->concat($complaints->map(fn ($c) => [
+            'title' => $c->title, 'who' => $c->user->name, 'kind' => 'Pengaduan',
+            'status' => ucfirst($c->status), 'tone' => $c->status === 'diproses' ? 'progress' : 'waiting',
+            'btn' => 'Tindak lanjut', 'primary' => false, 'url' => route('admin.complaints'),
+        ]))->take(6);
+
+        $verif = Letter::where('status', 'diajukan')->count();
+        $tte = Letter::where('status', 'diverifikasi')->count();
+        $openComplaints = Complaint::where('status', '!=', 'selesai')->count();
+        $unread = ContactMessage::where('is_read', false)->count();
+        $openPolls = Poll::where('is_open', true)->count();
+
         return view('admin.dashboard', [
-            'counts' => [
-                'Akun warga' => User::where('role', 'warga')->count(),
-                'Surat menunggu verifikasi' => Letter::where('status', 'diajukan')->count(),
-                'Surat menunggu TTE' => Letter::where('status', 'diverifikasi')->count(),
-                'Aduan belum selesai' => Complaint::where('status', '!=', 'selesai')->count(),
-                'Berita terbit' => News::where('is_published', true)->count(),
-                'Pesan belum dibaca' => ContactMessage::where('is_read', false)->count(),
-            ],
-            'letters' => Letter::with('user')->latest()->limit(5)->get(),
-            'complaints' => Complaint::with('user')->latest()->limit(5)->get(),
-            'polls' => Poll::with('votes')->latest()->limit(3)->get(),
+            'super' => $super,
+            'verif' => $verif, 'tte' => $tte,
+            'letterCount' => $verif + $tte,
+            'openComplaints' => $openComplaints,
+            'unread' => $unread,
+            'openPolls' => $openPolls,
+            'waiting' => $verif + $tte + $openComplaints + $unread,
+            'queue' => $queue,
+            'polls' => $super ? Poll::with('votes')->latest()->limit(3)->get() : collect(),
+            'messages' => $super ? collect() : ContactMessage::latest()->limit(3)->get(),
+            'wargaCount' => User::where('role', 'warga')->count(),
+            'newsCount' => News::where('is_published', true)->count(),
         ]);
     }
 

@@ -1,0 +1,28 @@
+/* CMS DesaKita — melengkapi sistem desain (css/dk/*) untuk halaman admin */
+html{background:var(--bg-000)}
+body.adm-body{background:var(--bg-000);color:var(--ink);font-family:var(--font-sans)}
+body.adm-body:before{display:none}
+.dk-shell{min-height:100vh}
+.dk-side{position:sticky;top:0;height:100vh;overflow:auto}
+.dk-me .ini{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-weight:600;flex:none}
+.dk-me form{display:block}.dk-me button.out{cursor:pointer}
+.dk-hero{border-radius:var(--radius-xl);padding:32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;min-height:232px;border:1px solid var(--line);background-image:linear-gradient(90deg,var(--bg-000) 0%,var(--scrim) 55%,transparent 100%),var(--photo);flex-wrap:wrap}
+.dk-hero h1{margin:0;font:var(--text-h1);letter-spacing:-.02em;color:var(--ink)}
+.dk-hero p{margin:10px 0 0;color:var(--ink-muted);font-size:15px}
+.dk-hero .dk-info{width:440px;max-width:100%}
+.dk-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dk-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.dk-scroll{overflow-x:auto}
+.dk-totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+.dk-totals .big{font:500 28px/1 var(--font-sans)}.dk-totals .cap{font-size:13px;color:var(--ink-muted);margin-top:6px}
+.dk-panel__head h2,.dk-tile h3{color:var(--ink)}
+/* halaman lain (tabel, formulir) ikut tema */
+.main-a{color:var(--ink)}
+.main-a h1{font:var(--text-h1);font-size:32px;letter-spacing:-.02em}
+.main-a .card,.main-a .tbl{background:var(--surface-100);border:1px solid var(--line);border-radius:var(--radius-xl);backdrop-filter:none;box-shadow:none}
+.main-a .btn{border-radius:var(--radius-pill)}
+.main-a table th{color:var(--ink-subtle);font-weight:400}
+.main-a .adm-top{margin-bottom:6px}
+@media(max-width:1100px){.dk-tiles{grid-template-columns:repeat(2,1fr)}.dk-cols{grid-template-columns:1fr}}
+@media(max-width:860px){.dk-shell{grid-template-columns:1fr}.dk-side{position:static;height:auto}.dk-main{padding:16px}.dk-hero{padding:22px}.dk-tiles{grid-template-columns:1fr}}
+.dk-nav a{height:auto;min-height:40px;padding-top:9px;padding-bottom:9px;line-height:1.25}

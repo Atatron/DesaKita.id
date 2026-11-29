@@ -132,3 +132,9 @@ footer{background:rgba(3,8,3,.8);border-top:1px solid var(--line);color:#b9c6b4;
 .place .pi:empty{width:10px;height:10px;border-radius:50%;background:var(--lime);flex:none;margin:0 14px 0 0}
 .gc .im span{font-weight:700;color:var(--lime);letter-spacing:.04em}
 #deka-btn svg{display:block;margin:auto}
+
+.dk-h1{margin:0;font:500 56px/60px var(--font-sans);letter-spacing:-.025em;color:#fff}.dk-lead{margin:12px 0 0;font-size:18px;line-height:26px;color:var(--ink-muted)}
+.dk .dk-login{flex-direction:row;text-align:left;align-items:center;justify-content:space-between;padding:18px 18px 18px 22px;margin-bottom:16px;flex-wrap:wrap;gap:14px}.dk-login .dk-info__top{flex:1;min-width:260px}
+.dk-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.dk-tile{position:relative}.dk-tile--wide .art{pointer-events:none}.dk-tile--wide{min-height:196px}
+@media(max-width:860px){.dk-grid3{grid-template-columns:1fr}.dk-h1{font-size:38px;line-height:44px}}

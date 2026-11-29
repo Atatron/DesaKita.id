@@ -2,12 +2,12 @@
 @section('title','Pelayanan')
 @section('content')
 @php $tab = request('tab','layanan'); $st=['diajukan'=>['amber','Diajukan'],'perlu_revisi'=>['red','Perlu revisi'],'diverifikasi'=>['blue','Menunggu TTE'],'terbit'=>['','Terbit'],'diterima'=>['gray','Diterima'],'diproses'=>['amber','Diproses'],'selesai'=>['','Selesai']]; @endphp
-<div class="page-head"><div class="wrap"><h1>Pelayanan Warga</h1><p>Ajukan e-surat, sampaikan pengaduan, dan ikut voting — kapan saja.</p></div></div>
+<div class="page-head dk"><div class="wrap"><h1 class="dk-h1">Pelayanan Warga</h1><p class="dk-lead">Ajukan e-surat, sampaikan pengaduan, dan ikut voting, kapan saja.</p></div></div>
 <div class="wrap">
   @if(session('ok'))<div class="flash">{{ session('ok') }}</div>@endif
   @if(!$warga)
-    <div class="card center" style="max-width:560px;margin:0 auto 26px"><h3>Masuk dengan Akun Warga</h3>
-      <p class="muted">Akun warga dibuat oleh perangkat desa. Hubungi kantor desa bila belum memiliki akun.</p><a class="btn" href="{{ route('login') }}">Masuk / Aktivasi Akun</a></div>
+    <div class="dk dk-glass dk-info dk-login"><div class="dk-info__top"><span class="dk-pin">@include('partials.aicon',['n'=>'person'])</span><div><b>Masuk dengan Akun Warga</b><small>Akun warga dibuat oleh perangkat desa. Hubungi kantor desa bila belum memiliki akun.</small></div></div>
+      <a class="dk-btn dk-btn--primary" href="{{ route('login') }}">Masuk / Aktivasi Akun</a></div>
   @else
     <div class="row-between" style="margin-bottom:12px"><span>Halo, <b>{{ auth()->user()->name }}</b> </span>
       <form method="post" action="{{ route('logout') }}">@csrf<button class="btn sm ghost">Keluar</button></form></div>
@@ -68,12 +68,14 @@
     </div>
 
   @else
-    <div class="grid g3">
-      <a class="card" href="{{ route('pelayanan',['tab'=>'surat']) }}" style="color:inherit;text-decoration:none"><h3>E-Surat</h3><p class="muted small">Ajukan surat keterangan secara daring, pantau verifikasi hingga terbit dengan QR Code.</p></a>
-      <a class="card" href="{{ route('pelayanan',['tab'=>'pengaduan']) }}" style="color:inherit;text-decoration:none"><h3>Pengaduan</h3><p class="muted small">Laporkan masalah di lingkungan Anda dan pantau progres penanganannya.</p></a>
-      <a class="card" href="{{ route('pelayanan',['tab'=>'voting']) }}" style="color:inherit;text-decoration:none"><h3>Voting & Survei</h3><p class="muted small">Suara Anda menentukan arah pembangunan desa.</p></a>
+    <div class="dk">
+    <section class="dk-grid3">
+      @foreach([['E-Surat','Ajukan surat keterangan secara daring, pantau verifikasi hingga terbit dengan QR Code.','doc','surat'],['Pengaduan','Laporkan masalah di lingkungan Anda dan pantau progres penanganannya.','mega','pengaduan'],['Voting & Survei','Suara Anda menentukan arah pembangunan desa.','vote','voting']] as [$tt,$dd,$ic,$tb])
+      <a class="dk-glass dk-tile" href="{{ route('pelayanan',['tab'=>$tb]) }}"><h3>{{ $tt }}</h3><p>{{ $dd }}</p><span class="art">@include('partials.aicon',['n'=>$ic])</span><span class="dk-visit"><span class="dk-btn dk-btn--pill">Kunjungi</span><span class="dk-knob">@include('partials.aicon',['n'=>'arrow'])</span></span></a>
+      @endforeach
+    </section>
+    <a class="dk-glass dk-tile dk-tile--wide" href="#" onclick="document.getElementById('deka-btn').click();return false"><h3>Si Deka</h3><p>Bingung mengurus sesuatu? Tanyakan pada asisten virtual kami.</p><span class="art">@include('partials.aicon',['n'=>'bot'])</span><span class="dk-visit"><span class="dk-btn dk-btn--pill">Tanya sekarang</span><span class="dk-knob">@include('partials.aicon',['n'=>'arrow'])</span></span></a>
     </div>
-    <div class="card" style="margin-top:20px;background:var(--g4)"><h3>Si Deka</h3><p>Bingung mengurus sesuatu? Tanyakan pada asisten virtual kami.</p><button class="btn amber" onclick="document.getElementById('deka-btn').click()">Tanya Si Deka</button></div>
   @endif
 </div>
 @endsection
