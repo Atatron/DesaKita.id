@@ -15,7 +15,7 @@ Beranda (dengan welcome screen geser-ke-atas + 5 pintu bento grid) · Profil Des
 
 ## Menjalankan di laptop (lokal)
 
-Kebutuhan: **PHP ≥ 8.2** (ekstensi `pdo_mysql`, `mbstring`, `xml`, `gd`/`fileinfo`), **Composer**, **MySQL/MariaDB** (XAMPP / Laragon / MySQL biasa). Node.js **tidak** diperlukan (CSS & JS sudah ada di `public/`).
+Kebutuhan: **PHP ≥ 8.2** (diuji 8.2–8.4) (ekstensi `pdo_mysql`, `mbstring`, `xml`, `gd`/`fileinfo`), **Composer**, **MySQL/MariaDB** (XAMPP / Laragon / MySQL biasa). Node.js **tidak** diperlukan (CSS & JS sudah ada di `public/`).
 
 ```bash
 git clone https://github.com/Atatron/DesaKita.id.git && cd DesaKita.id
@@ -47,7 +47,8 @@ Mengulang dari awal: `php artisan migrate:fresh --seed`.
 > Ganti semua kata sandi ini sebelum situs dipublikasikan.
 
 ## Catatan
-- Data contoh (nama, angka, koordinat, alamat) bersifat **fiktif/dummy**; ganti lewat CMS → *Profil & Pengaturan Desa* dan menu data lainnya, atau sesuaikan `database/seeders/DatabaseSeeder.php` dengan data referensi resmi.
+- Desain UI mengikuti Figma (tema gelap hijau-lime, welcome "Go", bento grid, Infografis Peta/Profil/SDGs, Pemerintahan Struktur/Dana Desa/Bansos, Berita, Galpot).
+- Data seeder berasal dari *Dummy Desa.docx* (luas wilayah, penduduk, pekerjaan, fasilitas, UMKM, tambak, desil bantuan, dst.). Angka SDGs, APBDes, koordinat peta, dan beberapa isi berita/agenda adalah **dummy**. Bagian agama pada dokumen sumber **sengaja tidak dimasukkan** karena aturan kompetisi melarang konten SARA. Semua dapat diubah lewat CMS atau `database/seeders/DatabaseSeeder.php`.
 - Peta (Leaflet/OpenStreetMap), grafik (Chart.js), dan font dimuat dari CDN, jadi butuh koneksi internet saat melihat halaman Infografis.
 - Si Deka bekerja berbasis basis pengetahuan (menu CMS *Basis Pengetahuan Si Deka*) dan data berita/agenda di database.
 - Deployment Vercel belum disiapkan (fokus berjalan lokal).

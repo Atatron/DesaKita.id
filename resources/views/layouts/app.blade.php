@@ -12,8 +12,9 @@
   <meta name="description" content="@yield('desc', 'Portal informasi dan pelayanan '.$vn)">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/site.css') }}">
   @stack('head')
 </head>
 <body>
@@ -21,7 +22,7 @@
   <div class="alert-bar">🚨 <b>SIAGA BENCANA</b> — {{ \App\Models\Setting::get('alert_message') }}</div>
 @endif
 <header class="top"><div class="wrap in">
-  <a class="brand" href="{{ route('home') }}"><span class="logo">🌿</span> DesaKita<small class="muted" style="font-weight:500">.id</small></a>
+  <a class="brand" href="{{ route('home') }}"><img src="{{ asset('img/logo-white.png') }}" alt="DesaKita"></a>
   <nav class="main">
     @foreach(array_slice($nav,1) as [$r,$i,$l])
       <a href="{{ route($r) }}" class="{{ request()->routeIs($r) ? 'on' : '' }}">{{ $l }}</a>
@@ -30,10 +31,13 @@
   </nav>
 </div></header>
 
+@unless(request()->routeIs('home') || View::hasSection('ownhead'))
+<div class="wrap mbar"><a class="pill" href="{{ route('home') }}">‹ Beranda</a></div>
+@endunless
 <main>@yield('content')</main>
 
 <footer><div class="wrap cols">
-  <div><h4>🌿 {{ $vn }}</h4><p class="small">{{ \App\Models\Setting::get('tagline') }}</p>
+  <div><h4>{{ $vn }}</h4><p class="small">{{ \App\Models\Setting::get('tagline') }}</p>
     <p class="small">{{ \App\Models\Setting::get('address') }}</p></div>
   <div><h4>Menu</h4>@foreach(array_slice($nav,1) as [$r,$i,$l])<div><a href="{{ route($r) }}">{{ $l }}</a></div>@endforeach</div>
   <div><h4>Kontak</h4><div class="small">☎ {{ \App\Models\Setting::get('phone') }}<br>✉ {{ \App\Models\Setting::get('email') }}<br>🕘 {{ \App\Models\Setting::get('office_hours') }}</div>
@@ -41,11 +45,7 @@
 </div>
 <div class="wrap small center" style="margin-top:24px;opacity:.7">© {{ date('Y') }} Pemerintah {{ $vn }} · DesaKita.id</div></footer>
 
-<nav class="tabbar">
-  @foreach([['home','🏠','Beranda'],['infografis','📊','Infografis'],['berita','📰','Informasi'],['galpot','🏞️','Galpot'],['pelayanan','📨','Layanan']] as [$r,$i,$l])
-    <a href="{{ route($r) }}" class="{{ request()->routeIs($r) ? 'on' : '' }}"><span>{{ $i }}</span>{{ $l }}</a>
-  @endforeach
-</nav>
+
 
 <button id="deka-btn" aria-label="Si Deka, asisten virtual">🤖</button>
 <div id="deka" role="dialog" aria-label="Si Deka">

@@ -42,6 +42,7 @@ return [
                 'year' => ['number', 'Tahun', 'required' => true, 'default' => 2025],
                 'type' => ['select', 'Jenis', 'required' => true, 'options' => ['pendapatan' => 'Pendapatan', 'belanja' => 'Belanja']],
                 'description' => ['text', 'Uraian', 'required' => true],
+                'note' => ['text', 'Keterangan singkat (mis. Jalan & drainase)'],
                 'planned' => ['number', 'Anggaran (Rp)', 'required' => true],
                 'realized' => ['number', 'Realisasi (Rp)', 'required' => true],
             ],
@@ -62,10 +63,11 @@ return [
         'statistics' => [
             'model' => \App\Models\Statistic::class, 'title' => 'Data Infografis', 'icon' => '📊', 'roles' => $super,
             'order' => ['category', 'asc'],
-            'columns' => ['category' => 'Kategori', 'label' => 'Label', 'value' => 'Nilai', 'unit' => 'Satuan'],
+            'columns' => ['category' => 'Kategori', 'year' => 'Tahun', 'label' => 'Label', 'value' => 'Nilai', 'unit' => 'Satuan'],
             'fields' => [
-                'category' => ['select', 'Kategori', 'required' => true, 'options' => ['wilayah' => 'Profil Wilayah', 'penduduk' => 'Penduduk', 'pekerjaan' => 'Pekerjaan', 'sdgs' => 'Indeks SDGs']],
+                'category' => ['select', 'Kategori', 'required' => true, 'options' => ['wilayah' => 'Profil Wilayah', 'penduduk' => 'Penduduk', 'lahan' => 'Penggunaan Lahan', 'umur' => 'Kelompok Umur', 'pendidikan' => 'Pendidikan', 'fasilitas' => 'Fasilitas & Layanan', 'desil' => 'Desil Kesejahteraan', 'prioritas' => 'Prioritas Bantuan', 'pekerjaan' => 'Pekerjaan', 'sdgs' => 'Indeks SDGs']],
                 'label' => ['text', 'Label', 'required' => true],
+                'year' => ['number', 'Tahun (untuk data pekerjaan)'],
                 'value' => ['number', 'Nilai', 'required' => true],
                 'unit' => ['text', 'Satuan'],
                 'sort_order' => ['number', 'Urutan', 'default' => 0],
@@ -96,6 +98,7 @@ return [
                 'event_date' => ['date', 'Tanggal', 'required' => true],
                 'time' => ['text', 'Waktu (mis. 08.00 WIB)'],
                 'location' => ['text', 'Lokasi'],
+                'contact_person' => ['text', 'Kontak person (nama & telepon)'],
                 'type' => ['select', 'Jenis', 'required' => true, 'options' => ['kegiatan' => 'Kegiatan', 'posyandu' => 'Posyandu', 'rapat' => 'Rapat/Musyawarah', 'gotong-royong' => 'Gotong Royong']],
                 'description' => ['textarea', 'Keterangan'],
             ],
@@ -125,14 +128,17 @@ return [
 
         'showcases' => [
             'model' => \App\Models\Showcase::class, 'title' => 'Galpot (Wisata, UMKM, Supplier, Galeri)', 'icon' => '🏞️', 'roles' => $staff,
-            'columns' => ['type' => 'Jenis', 'name' => 'Nama', 'contact' => 'Kontak', 'status' => 'Status'],
+            'columns' => ['type' => 'Jenis', 'name' => 'Nama', 'producer' => 'Produsen', 'availability' => 'Stok', 'status' => 'Status'],
             'fields' => [
                 'type' => ['select', 'Jenis', 'required' => true, 'options' => ['wisata' => 'Galeri Wisata', 'umkm' => 'UMKM', 'supplier' => 'Supplier', 'galeri' => 'Galeri Kegiatan']],
                 'name' => ['text', 'Nama / judul', 'required' => true],
                 'description' => ['textarea', 'Deskripsi'],
                 'image' => ['image', 'Foto'],
                 'price' => ['text', 'Harga / kisaran'],
-                'contact' => ['text', 'Kontak (WA/telepon)'],
+                'producer' => ['text', 'Nama produsen / pemilik'],
+                'availability' => ['select', 'Status ketersediaan', 'options' => ['tersedia' => 'Tersedia', 'pre-order' => 'Pre-order', 'habis' => 'Habis']],
+                'min_order' => ['text', 'Minimal pembelian (supplier)'],
+                'contact' => ['text', 'Kontak pemesanan (WA/telepon)'],
                 'address' => ['text', 'Alamat / lokasi'],
                 'status' => ['select', 'Status moderasi', 'required' => true, 'options' => ['disetujui' => 'Disetujui (tayang)', 'menunggu' => 'Menunggu', 'ditolak' => 'Ditolak'], 'default' => 'disetujui'],
             ],
@@ -228,7 +234,9 @@ return [
         'Status Desa & Himbauan Bencana' => [
             'alert_active'   => ['checkbox', 'Aktifkan status SIAGA bencana (banner darurat)'],
             'alert_message'  => ['textarea', 'Isi himbauan siaga'],
-            'normal_status'  => ['text', 'Status cuaca & kondisi desa (saat normal)'],
+            'normal_status'  => ['text', 'Status kondisi desa (saat normal)'],
+            'weather_temp'   => ['text', 'Suhu (°C) di kartu cuaca beranda'],
+            'weather_condition' => ['text', 'Kondisi cuaca (mis. Cerah berawan)'],
         ],
     ],
 ];

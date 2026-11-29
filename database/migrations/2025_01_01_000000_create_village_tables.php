@@ -29,7 +29,8 @@ return new class extends Migration
 
         Schema::create('statistics', function (Blueprint $t) {      // infografis
             $t->id();
-            $t->string('category', 30);   // wilayah | penduduk | pekerjaan | sdgs
+            $t->string('category', 30);   // wilayah | lahan | penduduk | umur | pendidikan | pekerjaan | fasilitas | desil | prioritas | sdgs
+            $t->unsignedSmallInteger('year')->nullable();
             $t->string('label');
             $t->decimal('value', 14, 2)->default(0);
             $t->string('unit', 30)->nullable();
@@ -53,6 +54,7 @@ return new class extends Migration
             $t->unsignedSmallInteger('year');
             $t->string('type', 15);                                 // pendapatan | belanja
             $t->string('description');
+            $t->string('note')->nullable();
             $t->decimal('planned', 16, 2)->default(0);
             $t->decimal('realized', 16, 2)->default(0);
             $t->timestamps();
@@ -87,6 +89,7 @@ return new class extends Migration
             $t->date('event_date');
             $t->string('time', 30)->nullable();
             $t->string('location')->nullable();
+            $t->string('contact_person')->nullable();
             $t->string('type', 30)->default('kegiatan');            // kegiatan | posyandu | rapat | gotong-royong
             $t->text('description')->nullable();
             $t->timestamps();
@@ -109,6 +112,9 @@ return new class extends Migration
             $t->string('image')->nullable();
             $t->string('contact', 60)->nullable();
             $t->string('price', 60)->nullable();
+            $t->string('producer', 100)->nullable();
+            $t->string('availability', 20)->default('tersedia');   // tersedia | pre-order | habis
+            $t->string('min_order', 60)->nullable();
             $t->string('address')->nullable();
             $t->string('status', 15)->default('disetujui');
             $t->timestamps();

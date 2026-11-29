@@ -23,24 +23,28 @@ class PageController extends Controller
         ]);
     }
 
-    public function infografis()
+    public function infografis(Request $request)
     {
-        $stats = Statistic::orderBy('sort_order')->get()->groupBy('category');
+        $tab = in_array($request->tab, ['peta', 'profil', 'sdgs']) ? $request->tab : 'peta';
         return view('public.infografis', [
-            'stats' => $stats,
+            'tab' => $tab,
+            'stats' => Statistic::orderBy('sort_order')->get()->groupBy('category'),
             'points' => MapPoint::where('status', 'disetujui')->get(),
         ]);
     }
 
     public function pemerintahan(Request $request)
     {
-        $year = Budget::max('year');
-        $budgets = Budget::where('year', $year)->get();
+        $tab = in_array($request->tab, ['struktur', 'dana', 'bansos']) ? $request->tab : 'struktur';
+        $years = Budget::select('year')->distinct()->orderByDesc('year')->pluck('year');
+        $year = (int) ($request->year ?: $years->first());
         return view('public.pemerintahan', [
+            'tab' => $tab,
             'officials' => Official::orderBy('sort_order')->get(),
-            'year' => $year,
-            'budgets' => $budgets,
+            'year' => $year, 'years' => $years,
+            'budgets' => Budget::where('year', $year)->get(),
             'aids' => AidProgram::all(),
+            'stats' => Statistic::whereIn('category', ['desil', 'prioritas'])->orderBy('sort_order')->get()->groupBy('category'),
         ]);
     }
 
@@ -66,10 +70,10 @@ class PageController extends Controller
 
     public function galpot(Request $request)
     {
-        $tab = in_array($request->tab, ['wisata', 'umkm', 'supplier', 'galeri', 'tani']) ? $request->tab : 'wisata';
+        $tab = in_array($request->tab, ['semua', 'wisata', 'umkm', 'supplier', 'galeri', 'tani']) ? $request->tab : 'semua';
         return view('public.galpot', [
             'tab' => $tab,
-            'items' => $tab === 'tani' ? collect() : Showcase::where('type', $tab)->where('status', 'disetujui')->latest()->get(),
+            'items' => $tab === 'tani' ? collect() : Showcase::where('status', 'disetujui')->when($tab !== 'semua', fn ($q) => $q->where('type', $tab))->when($request->q, fn ($q, $s) => $q->where('name', 'like', "%{$s}%"))->orderBy('type')->orderBy('id')->get(),
             'crops' => CropInfo::all(),
         ]);
     }

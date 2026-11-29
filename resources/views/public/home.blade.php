@@ -1,61 +1,54 @@
 @extends('layouts.app')
 @section('title','Beranda')
 @section('content')
-@php $S = fn($k,$d=null) => \App\Models\Setting::get($k,$d); @endphp
+@php
+  $S = fn($k,$d=null) => \App\Models\Setting::get($k,$d);
+  $u = auth()->user();
+  $hour = now()->hour; $greet = $hour<11 ? 'Selamat Pagi' : ($hour<15 ? 'Selamat Siang' : ($hour<18 ? 'Selamat Sore' : 'Selamat Malam'));
+  $first = $u ? \Illuminate\Support\Str::words($u->name,1,'') : null;
+  $tiles = [['infografis','Infografis','Detail keterangan wilayah dan profil','map'],['pemerintahan','Pemerintahan','Struktur pemerintahan dan penerapan dana','person'],['berita','Berita Desa','Berita terkini','news'],['galpot','Galpot','Galeri potensi wisata dan UMKM','trend']];
+@endphp
 <div id="welcome">
-  <div class="big">🌿</div>
-  <h1>DesaKita</h1>
-  <p>{{ $S('village_name') }} · {{ $S('regency') }}</p>
-  <button class="swipe" type="button">▲<span>Geser ke atas untuk masuk</span></button>
+  <img class="lg" src="{{ asset('img/logo-white.png') }}" alt="DesaKita">
+  <h1>Halo, Selamat Datang {{ $first ? 'Kembali '.$first : '' }}</h1>
+  <p>Mari Jelajahi {{ $S('village_name') }}!</p>
+  <div class="goslide" role="button" aria-label="Geser ke atas"><i>Go</i></div>
 </div>
 
-<section class="hero"><div class="wrap">
-  <span class="badge amber">{{ $S('normal_status') }}</span>
-  <h1 style="margin-top:14px">Selamat datang di<br>{{ $S('village_name') }}</h1>
-  <p>{{ $S('hero_text') }}</p>
-</div></section>
-
-<div class="wrap">
-  <div class="bento">
-    <a class="tile t1" href="{{ route('infografis') }}"><span class="ic">📊</span><div><h3>Infografis</h3><p>Profil wilayah, pekerjaan, SDGs & peta desa</p></div></a>
-    <a class="tile t2" href="{{ route('pemerintahan') }}"><span class="ic">🏛️</span><div><h3>Pemerintahan</h3><p>Aparatur, APBDes & data bansos</p></div></a>
-    <a class="tile t3" href="{{ route('berita') }}"><span class="ic">📰</span><div><h3>Berita Desa</h3><p>Kabar, info bencana & agenda</p></div></a>
-    <a class="tile t4" href="{{ route('galpot') }}"><span class="ic">🏞️</span><div><h3>Galpot</h3><p>Wisata, UMKM & info tani</p></div></a>
-    <a class="tile t5" href="{{ route('pelayanan') }}"><span class="ic">📨</span><div><h3>Pelayanan</h3><p>E-surat & pengaduan warga</p></div></a>
+<div class="shell">
+  <div class="home-top">
+    <img src="{{ asset('img/mark.png') }}" alt="" style="filter:brightness(0) invert(1)">
+    <div class="hi"><b>{{ $greet }}</b><span>{{ $u && $u->isWarga() ? 'Warga '.$u->name : 'Warga '.$S('village_name') }}</span></div>
+    <a class="av" href="{{ $u && $u->isWarga() ? route('pelayanan') : route('login') }}" title="{{ $u ? 'Akun saya' : 'Masuk' }}">{{ $u ? mb_substr($u->name,0,1) : '↪' }}</a>
   </div>
 
-  <section class="sect">
-    <div class="grid g4 keep">
-      @foreach($quick as $s)
-        <div class="card stat"><b>{{ number_format($s->value,0,',','.') }}</b><span>{{ $s->label }}{{ $s->unit ? ' ('.$s->unit.')' : '' }}</span></div>
-      @endforeach
-    </div>
-  </section>
+  <div class="wx">
+    <div class="loc"><span class="pin">@include('partials.icon',['n'=>'pin'])</span><div><b>{{ $S('village_name') }}, {{ str_replace('Kabupaten ','',$S('regency')) }}</b><small>● {{ $S('office_hours') }}</small></div></div>
+    <div class="c" style="grid-row:span 1"></div>
+    <div class="t">{{ $S('weather_temp','24') }}°C</div>
+    <div class="c"><b>{{ $S('weather_condition') }} · {{ $S('normal_status') }}</b>{{ now()->translatedFormat('F d, Y | H.i') }}</div>
+  </div>
 
-  <section class="sect" style="padding-top:0">
-    <div class="head"><h2>Kabar Terbaru</h2><a href="{{ route('berita') }}">Lihat semua →</a></div>
-    <div class="grid g3">
-      @foreach($latestNews as $n)
-        <a class="card" href="{{ route('berita',$n->slug) }}" style="color:inherit;text-decoration:none">
-          <div class="thumb">@if($n->image)<img src="{{ asset('storage/'.$n->image) }}" alt="">@else 📰 @endif</div>
-          <span class="badge {{ $n->category==='bencana'?'red':'' }}">{{ ucfirst($n->category) }}</span>
-          <h3 style="margin-top:8px;font-size:1.05rem">{{ $n->title }}</h3>
-          <p class="muted small">{{ $n->published_at?->translatedFormat('d F Y') }}</p>
-        </a>
-      @endforeach
-    </div>
-  </section>
+  <div class="bento2">
+    @foreach($tiles as [$r,$t,$d,$i])
+      <a class="tl" href="{{ route($r) }}"><div><h3>{{ $t }}</h3><p>{{ $d }}</p></div><div class="ic">@include('partials.icon',['n'=>$i])</div><div class="go"><span>Kunjungi</span><b>↗</b></div></a>
+    @endforeach
+    <a class="tl wide" href="{{ route('pelayanan') }}"><div><h3>Pelayanan</h3><p>Pengaduan dan berbagai pelayanan masyarakat</p></div><div class="ic">@include('partials.icon',['n'=>'phone'])</div><div class="go"><span>Kunjungi</span><b>↗</b></div></a>
+  </div>
 
-  <section class="sect" style="padding-top:0">
-    <div class="grid g2">
-      <div class="card"><h3>📅 Agenda Terdekat</h3>
-        @forelse($nextEvents as $e)
-          <div class="row-between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>{{ $e->title }}</b><div class="muted small">{{ $e->location }} {{ $e->time ? '· '.$e->time : '' }}</div></div><span class="badge">{{ $e->event_date->translatedFormat('d M') }}</span></div>
-        @empty <p class="muted">Belum ada agenda.</p> @endforelse
-      </div>
-      <div class="card" style="background:var(--g1);color:#fff"><h3>🤖 Tanya Si Deka</h3><p>Asisten virtual desa siap membantu 24 jam: panduan surat, jam pelayanan, hingga agenda desa.</p>
-        <button class="btn amber" onclick="document.getElementById('deka-btn').click()">Mulai bertanya</button></div>
-    </div>
-  </section>
+  <div class="sec-t"><h2>Kabar Terbaru</h2><a href="{{ route('berita') }}">Lihat semua →</a></div>
+  <div class="grid g3">
+    @foreach($latestNews as $n)
+      <a class="news-card" href="{{ route('berita',$n->slug) }}"><div class="th">@if($n->image)<img src="{{ asset('storage/'.$n->image) }}" alt="">@else 📰 @endif</div><div><small>{{ $n->category }}</small><b>{{ $n->title }}</b></div></a>
+    @endforeach
+  </div>
+
+  <div class="sec-t"><h2>Agenda Terdekat</h2><a href="{{ route('berita') }}">Kalender →</a></div>
+  <div class="card">
+    @forelse($nextEvents as $e)
+      <div class="row-between" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b>{{ $e->title }}</b><div class="muted small">{{ $e->location }} {{ $e->time ? '· '.$e->time : '' }}</div>@if($e->contact_person)<div class="muted small">Kontak: {{ $e->contact_person }}</div>@endif</div><span class="badge">{{ $e->event_date->translatedFormat('d M') }}</span></div>
+    @empty <p class="muted">Belum ada agenda.</p> @endforelse
+  </div>
+  <p class="center muted small" style="margin-top:26px">{{ $S('tagline') }}</p>
 </div>
 @endsection

@@ -1,35 +1,61 @@
 @extends('layouts.app')
 @section('title','Pemerintahan')
+@section('ownhead','1')
 @section('content')
-@php $rp=fn($v)=>'Rp '.number_format($v,0,',','.'); @endphp
-<div class="page-head"><div class="wrap"><h1>Pemerintahan Desa</h1><p>Struktur aparatur, transparansi APBDes, dan data bantuan sosial.</p></div></div>
-<div class="wrap">
-  <h2>Struktur Aparatur</h2>
-  <div class="grid g4">
-    @foreach($officials as $o)
-      <div class="card center"><div class="avatar">@if($o->photo)<img src="{{ asset('storage/'.$o->photo) }}" alt="">@else {{ mb_substr($o->name,0,1) }} @endif</div>
-        <b>{{ $o->name }}</b><div class="muted small">{{ $o->position }}</div>
-        <div class="small" style="margin-top:6px"><span class="dot {{ $o->is_active?'':'off' }}"></span>{{ $o->is_active ? 'Aktif' : 'Nonaktif' }}@if($o->last_active_at) · {{ $o->last_active_at->diffForHumans() }}@endif</div></div>
-    @endforeach
-  </div>
+@php
+  $S = fn($k,$d=null) => \App\Models\Setting::get($k,$d);
+  $rp = fn($v)=>'Rp'.number_format($v,0,',','.');
+  $sub = ['struktur'=>'Struktur Pemerintahan','dana'=>'Dana Desa','bansos'=>'Bantuan Sosial'][$tab];
+  $belanja=$budgets->where('type','belanja'); $pend=$budgets->where('type','pendapatan');
+  $tot=$belanja->sum('planned'); $real=$belanja->sum('realized');
+@endphp
+<div class="shell">
+  <div class="phead"><a class="pill" href="{{ route('home') }}">‹ Kembali</a><div class="tt"><b>Pemerintahan Desa</b><span>{{ $sub }}</span></div></div>
+  <div class="hero-t"><span class="chip">{{ $S('village_name') ? str_replace('Desa ','',$S('village_name')) : '' }}</span>
+    @if($tab==='dana')<h1>Dana Desa untuk <em>Kemajuan Bersama</em></h1>
+    @elseif($tab==='bansos')<h1>Bantuan Sosial <em>Tepat Sasaran</em></h1>
+    @else<h1>Ciptakan Desa Maju <em>Bersama Kami</em></h1><p>Berikut adalah struktur pemerintahan desa yang berlaku</p>@endif</div>
 
-  <h2 style="margin-top:36px">APBDes {{ $year }}</h2>
-  <div class="grid g2">
-    @foreach(['pendapatan'=>'Pendapatan','belanja'=>'Belanja'] as $t=>$lbl)
-      @php $rows=$budgets->where('type',$t); $pl=$rows->sum('planned'); $re=$rows->sum('realized'); @endphp
-      <div class="card"><div class="row-between"><h3 style="margin:0">{{ $lbl }}</h3><span class="badge">{{ $pl>0?round($re/$pl*100):0 }}% terealisasi</span></div>
-        <div class="muted small">Anggaran {{ $rp($pl) }} · Realisasi {{ $rp($re) }}</div>
-        @foreach($rows as $b)
-          <div style="margin:14px 0"><div class="row-between small"><span>{{ $b->description }}</span><b>{{ $rp($b->realized) }}</b></div>
-            <div class="bar"><i style="width:{{ $b->planned>0?min(100,$b->realized/$b->planned*100):0 }}%"></i></div></div>
-        @endforeach
-      </div>
-    @endforeach
-  </div>
+  @if($tab==='struktur')
+    <div class="car">
+      @foreach($officials as $k=>$o)
+        <div class="of {{ $k===0?'first':'' }}"><div class="ph">@if($o->photo_url)<img src="{{ $o->photo_url }}" alt="{{ $o->name }}">@else<b>{{ mb_substr($o->name,0,1) }}</b>@endif</div>
+          <div class="info"><span class="on2">{!! $o->last_active_at ? 'Online <em>'.e($o->last_active_at->diffForHumans(null,true)).' lalu</em>' : 'Online' !!}</span><div class="nm"><b>{{ $o->name }}</b><span>{{ $o->position }}</span></div></div></div>
+      @endforeach
+    </div>
+    <p class="center muted small">Waktu “Online” adalah log aktif terakhir aparatur di CMS desa.</p>
 
-  <h2 style="margin-top:36px">Data Bantuan Sosial</h2>
-  <div class="card tbl"><table><thead><tr><th>Program</th><th>Periode</th><th>Penerima (KPM)</th><th>Nominal / KPM</th></tr></thead><tbody>
-    @foreach($aids as $a)<tr><td><b>{{ $a->name }}</b><div class="muted small">{{ $a->description }}</div></td><td>{{ $a->period }}</td><td>{{ number_format($a->recipients,0,',','.') }}</td><td>{{ $rp($a->amount_per_recipient) }}</td></tr>@endforeach
-  </tbody></table></div>
+  @elseif($tab==='dana')
+    <div class="yrs" style="justify-content:center">@foreach($years as $y)<a class="{{ $y==$year?'on':'' }}" href="{{ route('pemerintahan',['tab'=>'dana','year'=>$y]) }}">{{ $y }}</a>@endforeach</div>
+    <div class="fund"><div class="lbl"><span>Total anggaran desa</span><i>{{ $year }}</i></div><div class="tot">{{ $rp($tot) }}</div>
+      <div class="row-between small"><span class="muted">Terealisasi</span><b style="color:var(--lime);font-size:1.1rem">{{ $tot?round($real/$tot*100):0 }}%</b></div>
+      <div class="prog" style="margin:8px 0"><i style="width:{{ $tot?$real/$tot*100:0 }}%"></i></div>
+      <div class="row-between"><b>{{ $rp($real) }}</b><span class="muted small">Data ilustrasi</span></div>
+      <div class="row-between small" style="margin-top:4px"><span class="muted">Sisa anggaran</span><b>{{ $rp($tot-$real) }}</b></div></div>
+    <div class="row-between" style="margin:24px 0 8px"><h3 style="margin:0">Penerapan Dana Desa</h3><span class="muted small">{{ $belanja->count() }} program</span></div>
+    <div class="fund">@foreach($belanja as $k=>$b)
+      <div class="prg"><span class="no">{{ sprintf('%02d',$loop->iteration) }}</span><div><b>{{ $b->description }}</b><br><small>{{ $b->note }}</small></div><div class="am"><b>{{ $rp($b->planned) }}</b><small>{{ $tot?round($b->planned/$tot*100):0 }}%</small></div></div>
+      <div class="prog" style="margin:-4px 0 6px"><i style="width:{{ $b->planned?min(100,$b->realized/$b->planned*100):0 }}%"></i></div>@endforeach</div>
+    @if($pend->count())<div class="fund" style="margin-top:16px"><h3 style="margin-top:0">Sumber Pendapatan</h3>@foreach($pend as $b)<div class="row-between" style="padding:6px 0"><span>{{ $b->description }}</span><b>{{ $rp($b->planned) }}</b></div>@endforeach</div>@endif
+    <p class="center muted small" style="margin-top:12px">Data ilustrasi · Bukan laporan resmi desa</p>
+
+  @else
+    <div class="grid g2">
+      <div class="card"><h3>Penduduk menurut Desil Kesejahteraan</h3>
+        @php $ds=$stats['desil'] ?? collect(); $dm=max(1,$ds->max('value')); @endphp
+        @foreach($ds as $s)<div class="hbar"><div class="n"><i style="width:{{ $s->value/$dm*100 }}%"></i><span>{{ $s->label }}</span></div><div class="p">{{ $s->value }} KK</div></div>@endforeach</div>
+      <div class="card"><h3>Rekapitulasi Prioritas Bantuan</h3>
+        @php $pr=$stats['prioritas'] ?? collect(); $pt=max(1,$pr->sum('value')); @endphp
+        @foreach($pr as $k=>$s)<div style="margin:12px 0"><div class="row-between small"><span>{{ $s->label }}</span><b>{{ $s->value }} KK · {{ round($s->value/$pt*100) }}%</b></div><div class="bar"><i style="width:{{ $s->value/$pt*100 }}%"></i></div></div>@endforeach</div>
+    </div>
+    <h3 style="margin:24px 0 10px">Program Bantuan</h3>
+    <div class="card tbl"><table><thead><tr><th>Program</th><th>Periode</th><th>Penerima (KPM)</th><th>Nominal / KPM</th></tr></thead><tbody>
+      @foreach($aids as $a)<tr><td><b>{{ $a->name }}</b><div class="muted small">{{ $a->description }}</div></td><td>{{ $a->period }}</td><td>{{ number_format($a->recipients,0,',','.') }}</td><td>{{ $rp($a->amount_per_recipient) }}</td></tr>@endforeach</tbody></table></div>
+  @endif
+
+  <div class="seg">
+    @foreach(['struktur'=>['Struktur','person'],'dana'=>['Dana Desa','trend'],'bansos'=>['Bansos','leaf']] as $k=>[$l,$ic])
+      <a class="{{ $tab===$k?'on':'' }}" href="{{ route('pemerintahan',['tab'=>$k]) }}">@include('partials.icon',['n'=>$ic]) {{ $l }}</a>@endforeach
+  </div>
 </div>
 @endsection

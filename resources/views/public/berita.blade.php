@@ -1,8 +1,9 @@
 @extends('layouts.app')
 @section('title', $detail->title ?? 'Informasi Desa')
+@section('ownhead','1')
 @section('content')
-<div class="page-head"><div class="wrap"><h1>Informasi Desa</h1><p>Berita terkini, info bencana, dan kalender agenda desa.</p></div></div>
-<div class="wrap">
+<div class="shell">
+<div class="phead"><a class="pill" href="{{ route('home') }}">‹ Kembali</a><div class="tt"><b>Berita Desa</b><span>Informasi seputar kehidupan desa</span></div></div>
 @if($detail)
   <article class="card" style="max-width:820px;margin:auto">
     <a href="{{ route('berita') }}" class="small">← Semua berita</a>
@@ -13,9 +14,11 @@
   </article>
 @else
   @if($disaster->isNotEmpty())
-    <div class="card" style="border-color:#f1b5b5;background:#fff6f6;margin-bottom:22px"><h3>🚨 Info Bencana & Himbauan</h3>
+    <div class="card" style="border-color:rgba(229,72,77,.5);margin-bottom:22px"><h3>🚨 Info Bencana & Himbauan</h3>
       @foreach($disaster as $d)<div style="padding:6px 0"><a href="{{ route('berita',$d->slug) }}"><b>{{ $d->title }}</b></a> <span class="muted small">· {{ $d->published_at?->translatedFormat('d M Y') }}</span></div>@endforeach</div>
   @endif
+  <div class="fcar">@foreach($list->take(3) as $f)<a class="feat" href="{{ route('berita',$f->slug) }}"><span class="tg">{{ $loop->first?'BERITA UTAMA':strtoupper($f->category) }}</span><small>{{ ucfirst($f->category) }}</small><b>{{ $f->title }}</b><span class="small">Baca selengkapnya ›</span></a>@endforeach</div>
+  <h2 style="margin:18px 0 4px">Berita terbaru</h2><p class="muted small" style="margin-top:0">Informasi seputar kehidupan desa</p>
   <div class="grid" style="grid-template-columns:2fr 1fr;gap:22px" id="berita-grid">
     <div>
       <div class="tabs">
@@ -25,12 +28,8 @@
       <form method="get" class="inline" style="margin-bottom:16px"><input type="text" name="q" value="{{ request('q') }}" placeholder="Cari berita…" style="flex:1"><button class="btn sm">Cari</button></form>
       <div class="grid g2">
         @forelse($list as $n)
-          <a class="card" href="{{ route('berita',$n->slug) }}" style="color:inherit;text-decoration:none">
-            <div class="thumb">@if($n->image)<img src="{{ asset('storage/'.$n->image) }}" alt="">@else 📰 @endif</div>
-            <span class="badge {{ $n->category==='bencana'?'red':'' }}">{{ ucfirst($n->category) }}</span>
-            <h3 style="margin-top:8px;font-size:1.05rem">{{ $n->title }}</h3>
-            <p class="muted small">{{ \Illuminate\Support\Str::limit($n->excerpt,110) }}</p><p class="muted small">{{ $n->published_at?->translatedFormat('d F Y') }}</p>
-          </a>
+          <a class="gc" href="{{ route('berita',$n->slug) }}" style="color:inherit;text-decoration:none"><div class="im">@if($n->image)<img src="{{ asset('storage/'.$n->image) }}" alt="">@else 📰 @endif</div>
+            <div class="bd"><small>{{ ucfirst($n->category) }}</small><b>{{ $n->title }}</b><p class="muted small" style="margin:0">{{ \Illuminate\Support\Str::limit($n->excerpt,100) }}</p><span class="muted small">{{ $n->published_at?->translatedFormat('d F Y') }}</span></div></a>
         @empty <p class="muted">Belum ada berita.</p> @endforelse
       </div>
       {{ $list->links() }}
