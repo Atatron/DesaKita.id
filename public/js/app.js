@@ -31,5 +31,5 @@
       .catch(function () { done('Maaf, Si Deka sedang tidak tersambung.') });
   }
   document.getElementById('deka-form').onsubmit = function (e) { e.preventDefault(); var i = document.getElementById('deka-q'); if (i.value.trim()) { ask(i.value.trim()); i.value = ''; } };
-  log.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') ask(e.target.textContent) });
+  log.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON' && !e.target.hasAttribute('data-tour')) ask(e.target.textContent) });
 })();

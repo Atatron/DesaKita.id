@@ -181,3 +181,28 @@ nav.main a{font-size:clamp(14px,.95vw,18px);padding-inline:clamp(12px,1.1vw,22px
 #deka header .deka-ttl{display:flex;align-items:center;gap:10px}
 #deka header .deka-ttl img{width:30px;height:30px;object-fit:contain}
 .dk-tile .art--mascot img{height:clamp(150px,13vw,230px);width:auto;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+
+/* Tur Si Deka */
+#tour{position:fixed;right:18px;bottom:calc(96px + 70px);z-index:70;width:min(380px,calc(100% - 36px));display:flex;gap:12px;align-items:flex-end;opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+@media(min-width:861px){#tour{bottom:98px}}
+#tour.show{opacity:1;transform:none;pointer-events:auto}
+#tour .tour-mascot{width:64px;height:auto;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:dkbob 3s ease-in-out infinite}
+@keyframes dkbob{50%{transform:translateY(-6px)}}
+#tour .tour-body{background:#0d170d;border:1px solid rgba(183,249,0,.45);border-radius:20px 20px 4px 20px;padding:16px 18px;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#tour.pop .tour-body{animation:dkpop .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes dkpop{from{opacity:.4;transform:translateY(6px)}}
+#tour .tour-t{display:block;color:var(--lime);font-weight:500;font-size:1rem;margin-bottom:4px}
+#tour .tour-d{margin:0 0 14px;font-size:.92rem;line-height:1.5;color:rgba(255,255,255,.85)}
+#tour .tour-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#tour .tour-dots{display:flex;gap:5px}#tour .tour-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}#tour .tour-dots i.on{background:var(--lime);width:16px;border-radius:4px}
+#tour .tour-act{display:flex;gap:6px}
+#tour button{font:inherit;font-weight:500;font-size:.85rem;border-radius:999px;padding:7px 14px;cursor:pointer;border:0}
+#tour .tour-go{background:var(--lime);color:#0b1600}
+#tour .tour-ghost{background:transparent;color:rgba(255,255,255,.7)}#tour .tour-ghost:hover{color:#fff}
+.tour-hl{position:relative;z-index:69;outline:2px solid var(--lime);outline-offset:4px;border-radius:12px;animation:dkpulse 1.6s ease-in-out infinite}
+@keyframes dkpulse{50%{outline-offset:8px;outline-color:rgba(183,249,0,.4)}}
+@media(prefers-reduced-motion:reduce){#tour .tour-mascot,.tour-hl{animation:none}}
+#tour{box-sizing:border-box;left:auto}
+#tour .tour-body{flex:1;min-width:0;box-sizing:border-box}
+#tour .tour-bar{flex-wrap:wrap}
+#tour button{white-space:nowrap}

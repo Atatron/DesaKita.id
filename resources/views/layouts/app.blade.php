@@ -59,6 +59,7 @@
 <script>window.DEKA_URL="{{ route('deka') }}";window.CSRF="{{ csrf_token() }}";</script>
 <script src="{{ asset('js/app.js') }}"></script>
 <script src="{{ asset('js/motion.js') }}" defer></script>
+<script src="{{ asset('js/tour.js') }}" defer></script>
 @stack('scripts')
 </body>
 </html>
