@@ -37,6 +37,7 @@ php artisan serve             # buka http://localhost:8000
 Mengulang dari awal: `php artisan migrate:fresh --seed`.
 
 Deploy publik (Vercel): lihat [DEPLOY_VERCEL.md](DEPLOY_VERCEL.md).
+- Server sendiri (VPS Ubuntu, satu skrip): lihat [DEPLOY_SERVER.md](DEPLOY_SERVER.md)
 
 ### Akun demo (dibuat seeder)
 | Peran | Login | Kata sandi |
