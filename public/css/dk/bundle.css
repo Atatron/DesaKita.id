@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+/* DesaKita: built from the Figma home, Pemerintahan and Dana Desa screens.
+   Few parts: photo ground, glass tiles, one lime accent, pills. */
+.dk, .dk * { box-sizing: border-box; }
+.dk { font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.dk svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Photo ground: the aerial village under a scrim */
+.dk-photo { background-color: var(--bg-000); background-image: linear-gradient(180deg, var(--scrim) 0%, var(--bg-000) 140%), var(--photo); background-size: cover; background-position: center; }
+
+/* Glass surface (tiles, info card, panels) */
+.dk-glass { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius-xl); backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2); }
+
+/* Buttons */
+.dk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: var(--radius-pill); font: 500 15px/1 var(--font-sans); border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.dk-btn--primary { background: var(--lime); color: var(--on-lime); font-weight: 600; }
+.dk-btn--primary:hover { background: var(--lime-hover); }
+.dk-btn--pill { background: var(--fill-soft); border-color: var(--line-strong); color: var(--ink); }
+.dk-btn--pill:hover { background: var(--fill-strong); }
+.dk-btn--sm { height: 34px; padding: 0 18px; font-size: 13px; }
+.dk-btn:focus-visible, .dk-knob:focus-visible, .dk-nav a:focus-visible, .dk-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* The white arrow circle beside "Kunjungi" */
+.dk-knob { width: 36px; height: 36px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--knob); color: var(--on-knob); flex: none; text-decoration: none; }
+.dk-knob svg.i { width: 18px; height: 18px; stroke-width: 2; }
+
+/* Visit row: Kunjungi pill + knob */
+.dk-visit { display: flex; align-items: center; gap: 12px; }
+.dk-visit .dk-btn { height: 36px; padding: 0 30px; font-size: 14px; font-weight: 400; }
+
+/* Kembali: lime text on a dark pill */
+.dk-back { display: inline-flex; width: max-content; align-items: center; height: 38px; padding: 0 26px; border-radius: var(--radius-pill); background: var(--fill-soft); border: 1px solid var(--line-strong); color: var(--accent-text); font: 400 15px/1 var(--font-sans); text-decoration: none; }
+
+/* Menu tile: the home-screen tile */
+.dk-tile { color: var(--ink); position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 22px 22px 20px; min-height: 236px; text-decoration: none; color: var(--ink); }
+.dk-tile h3 { margin: 0; font: 500 24px/30px var(--font-sans); letter-spacing: -.01em; }
+.dk-tile p { margin: 0; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); max-width: 30ch; }
+.dk-tile .art { margin: 14px 0 18px; color: var(--lime); display: flex; align-items: flex-end; justify-content: space-between; }
+.dk-tile .art svg.i { width: 56px; height: 56px; stroke-width: 1.9; }
+.dk-tile .num { font: 500 56px/1 var(--font-sans); letter-spacing: -.03em; color: var(--ink); }
+.dk-tile .dk-visit { margin-top: auto; }
+.dk-tile--wide { min-height: 196px; }
+.dk-tile--wide .art { position: absolute; right: -18px; bottom: -26px; margin: 0; }
+.dk-tile--wide .art svg.i { width: 190px; height: 190px; stroke-width: 2; }
+.dk-tile:hover { border-color: var(--line-strong); }
+
+/* Info card: the location / weather card */
+.dk-info { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 18px 22px 20px; }
+.dk-info__top { display: flex; align-items: center; gap: 14px; }
+.dk-pin { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--on-lime); flex: none; }
+.dk-pin svg.i { width: 22px; height: 22px; stroke-width: 2; }
+.dk-info b { display: block; font: 500 17px/22px var(--font-sans); }
+.dk-info small { display: flex; align-items: center; gap: 6px; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+.dk-info small svg.i { width: 14px; height: 14px; color: var(--accent-text); stroke-width: 2.2; }
+.dk-info__foot { text-align: right; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+.dk-info__foot strong { display: block; font-weight: 500; color: var(--ink); }
+
+/* Status: a coloured word, nothing more */
+.dk-status { font: 500 13px/1 var(--font-sans); white-space: nowrap; }
+.dk-status--waiting { color: var(--warning); }
+.dk-status--progress { color: var(--info); }
+.dk-status--done { color: var(--accent-text); }
+.dk-status--danger { color: var(--danger); }
+.dk-status--muted { color: var(--ink-subtle); }
+
+/* Chips (filters) */
+.dk-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.dk-chip { height: 34px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: 400 14px/1 var(--font-sans); cursor: pointer; text-decoration: none; }
+.dk-chip[aria-pressed="true"] { background: var(--lime); border-color: transparent; color: var(--on-lime); font-weight: 500; }
+
+/* Segmented bar (Struktur / Dana Desa) */
+.dk-seg { display: inline-flex; padding: 5px; gap: 4px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--glass); }
+.dk-seg button { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 150px; height: 60px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); font: 400 16px/1 var(--font-sans); cursor: pointer; }
+.dk-seg button[aria-selected="true"] { background: var(--lime); color: var(--on-lime); }
+
+/* Progress */
+.dk-progress { height: 10px; border-radius: var(--radius-pill); background: var(--fill-strong); overflow: hidden; }
+.dk-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--lime); }
+
+/* Panel and table (admin work surfaces) */
+.dk-panel { padding: 24px; }
+.dk-panel__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.dk-panel__head h2 { margin: 0; font: 500 20px/26px var(--font-sans); }
+.dk-panel__head a { font: 400 14px/1 var(--font-sans); color: var(--accent-text); text-decoration: none; }
+.dk-table { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--font-sans); }
+.dk-table th { text-align: left; font-weight: 400; font-size: 13px; color: var(--ink-subtle); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.dk-table td { padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.dk-table tr:last-child td { border-bottom: 0; }
+.dk-table td:last-child, .dk-table th:last-child { text-align: right; padding-right: 0; }
+.dk-table .t { font-weight: 500; color: var(--ink); }
+.dk-table .m { color: var(--ink-muted); }
+.dk-rows { list-style: none; margin: 0; padding: 0; }
+.dk-rows li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.dk-rows li:last-child { border-bottom: 0; }
+.dk-rows b { display: block; font: 500 15px/20px var(--font-sans); }
+.dk-rows span { font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.dk-rows .big { font: 500 28px/1 var(--font-sans); letter-spacing: -.02em; }
+
+/* Admin shell */
+.dk-shell { display: grid; grid-template-columns: 256px 1fr; min-height: 100%; background: var(--bg-000); }
+.dk-side { padding: 28px 16px 20px; display: flex; flex-direction: column; gap: 28px; border-right: 1px solid var(--line); }
+.dk-brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; text-decoration: none; }
+.dk-brand img.mark { height: 26px; }
+.dk-brand img.word { height: 19px; }
+.dk-nav { display: flex; flex-direction: column; gap: 2px; }
+.dk-nav p { margin: 18px 0 6px; padding: 0 14px; font: 400 13px/18px var(--font-sans); color: var(--ink-subtle); }
+.dk-nav a { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 14px; border-radius: var(--radius-pill); color: var(--ink-muted); font: 400 15px/1 var(--font-sans); text-decoration: none; }
+.dk-nav a:hover { color: var(--ink); background: var(--fill-soft); }
+.dk-nav a[aria-current="page"] { background: var(--lime); color: var(--on-lime); font-weight: 500; }
+.dk-nav a .n { margin-left: auto; font: 500 13px/1 var(--font-sans); color: var(--accent-text); }
+.dk-nav a[aria-current="page"] .n { color: var(--on-lime); }
+.dk-me { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 10px 6px 0 8px; border-top: 1px solid var(--line); padding-top: 18px; }
+.dk-me img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.dk-me b { display: block; font: 500 14px/18px var(--font-sans); }
+.dk-me span { font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+.dk-me .dk-knob { margin-left: auto; background: transparent; color: var(--ink-muted); border: 1px solid var(--line-strong); }
+.dk-main { padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* Public top nav */
+.dk-topnav { display: flex; align-items: center; justify-content: space-between; height: 76px; padding: 0 max(32px, calc((100% - 1180px) / 2)); border-bottom: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.dk-topnav nav { display: flex; gap: 4px; }
+.dk-topnav nav a { height: 42px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: var(--radius-pill); font: 500 16px/1 var(--font-sans); text-decoration: none; color: var(--ink); }
+.dk-topnav nav a[aria-current="page"] { background: var(--forest); color: var(--lime); }
+
+/* Logo swap per theme */
+.dk-only-light { display: none !important; }
+[data-theme="light"] .dk-only-dark { display: none !important; }
+[data-theme="light"] .dk-only-light { display: revert !important; }
+
+/* Full-screen layout: fluid gutters, no fixed max-width; type and tiles scale with the viewport */
+.dk { --gutter: clamp(20px, 4.5vw, 120px); }
+.dk-wrap { padding-inline: var(--gutter); width: 100%; }
+.dk-topnav { padding: 0 var(--gutter); height: clamp(64px, 4.6vw, 88px); }
+.dk-topnav nav a { font-size: clamp(14px, .95vw, 18px); height: clamp(38px, 2.6vw, 48px); padding: 0 clamp(12px, 1.1vw, 22px); }
+.dk-brand img.mark { height: clamp(24px, 1.7vw, 32px); }
+.dk-brand img.word { height: clamp(18px, 1.25vw, 24px); }
+.dk-display-fluid { margin: 0; font: 500 clamp(44px, 4.4vw, 112px)/1.04 var(--font-sans); letter-spacing: -.03em; }
+.dk-lead { margin: 0; font: 400 clamp(16px, 1.15vw, 22px)/1.5 var(--font-sans); color: var(--ink-muted); }
+.dk-tile { min-height: clamp(236px, 16vw, 360px); padding: clamp(20px, 1.5vw, 32px); }
+.dk-tile h3 { font-size: clamp(22px, 1.6vw, 32px); line-height: 1.25; }
+.dk-tile p { font-size: clamp(14px, .9vw, 17px); line-height: 1.45; }
+.dk-tile .art svg.i { width: clamp(52px, 3.8vw, 84px); height: clamp(52px, 3.8vw, 84px); }
+.dk-tile .num { font-size: clamp(48px, 3.6vw, 80px); }
+.dk-tile--wide { min-height: clamp(196px, 12vw, 280px); }
+.dk-tile--wide .art svg.i { width: clamp(170px, 13vw, 280px); height: clamp(170px, 13vw, 280px); }
+.dk-grid-fluid { display: grid; gap: clamp(14px, 1.2vw, 24px); }
+
+/* Person card: the Struktur portrait */
+.dk-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(14px, 1.4vw, 28px); }
+.dk-person { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-neutral); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.dk-person__photo { position: relative; aspect-ratio: 4 / 4.4; background: radial-gradient(70% 60% at 50% 35%, #d9d9d9 0%, #5a5a5a 70%, #1c1c1c 100%); }
+.dk-person__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); display: block; }
+.dk-person__initial { position: absolute; inset: 0; display: grid; place-items: center; font: 500 clamp(96px, 7vw, 160px)/1 var(--font-sans); color: var(--accent-text); background: var(--surface-neutral); }
+.dk-person__seen { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 6px 14px; border-radius: var(--radius-pill); background: #000000a6; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 400 clamp(12px, .8vw, 15px)/1 var(--font-sans); color: #ffffff; white-space: nowrap; }
+.dk-person__seen em { font-style: normal; color: #b7f900; }
+.dk-person__name { margin: 12px; padding: clamp(14px, 1vw, 20px); border-radius: calc(var(--radius-xl) - 10px); background: var(--fill-soft); border: 1px solid var(--line); text-align: center; }
+.dk-person__name b { display: block; font: 500 clamp(18px, 1.3vw, 26px)/1.25 var(--font-sans); }
+.dk-person__name span { display: block; margin-top: 4px; font: 400 clamp(14px, .95vw, 18px)/1.3 var(--font-sans); color: var(--accent-text); }
+.dk-person--lead { border-color: var(--lime); }
+.dk-person--lead .dk-person__photo img { filter: none; }
+.dk-person--lead .dk-person__name { background: var(--forest); border-color: transparent; }
+.dk-person--lead .dk-person__name span { color: var(--lime); }
+.dk-dock { position: sticky; bottom: 24px; display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+.dk-dock > * { pointer-events: auto; }
+
+/* Controls scale with the screen too */
+.dk-btn { height: clamp(44px, 2.9vw, 60px); padding: 0 clamp(22px, 1.6vw, 34px); font-size: clamp(15px, .95vw, 19px); }
+.dk-btn--sm { height: clamp(34px, 2.2vw, 46px); padding: 0 clamp(16px, 1.1vw, 24px); font-size: clamp(13px, .82vw, 16px); }
+.dk-visit .dk-btn { height: clamp(36px, 2.4vw, 50px); padding: 0 clamp(28px, 2vw, 42px); font-size: clamp(14px, .9vw, 18px); }
+.dk-knob { width: clamp(36px, 2.4vw, 50px); height: clamp(36px, 2.4vw, 50px); }
+.dk-knob svg.i { width: clamp(18px, 1.15vw, 24px); height: clamp(18px, 1.15vw, 24px); }
+.dk-back { height: clamp(38px, 2.5vw, 52px); padding: 0 clamp(24px, 1.7vw, 34px); font-size: clamp(15px, 1vw, 19px); }
+.dk-pin { width: clamp(46px, 3vw, 62px); height: clamp(46px, 3vw, 62px); }
+.dk-pin svg.i { width: clamp(22px, 1.4vw, 28px); height: clamp(22px, 1.4vw, 28px); }
+.dk-info b { font-size: clamp(17px, 1.15vw, 23px); line-height: 1.3; }
+.dk-info small { font-size: clamp(14px, .9vw, 18px); line-height: 1.45; }
+.dk-info__foot { font-size: clamp(14px, .9vw, 18px); }
+.dk-seg { padding: clamp(5px, .35vw, 7px); }
+.dk-seg button { min-width: clamp(150px, 9.5vw, 210px); height: clamp(60px, 3.9vw, 80px); font-size: clamp(16px, 1.05vw, 20px); }
+.dk-seg button svg.i { width: clamp(18px, 1.2vw, 24px); height: clamp(18px, 1.2vw, 24px); }
+.dk-tile p { max-width: 38ch; }
+/* Person photo: fixed frame regardless of the image's own size */
+.dk-person__photo { overflow: hidden; }
+.dk-person__photo img { position: absolute; inset: 0; }
+.dk-person__photo { aspect-ratio: 1 / 1.02; }
+.dk-display-fluid { font-size: clamp(44px, 4vw, 100px); }
+/* Admin surfaces scale with the screen */
+.dk-shell { grid-template-columns: clamp(248px, 15vw, 320px) 1fr; }
+.dk-main { padding: clamp(20px, 1.4vw, 32px) clamp(24px, 1.8vw, 40px) 40px; gap: clamp(14px, 1vw, 22px); }
+.dk-nav a { height: clamp(40px, 2.6vw, 52px); font-size: clamp(14px, .95vw, 18px); }
+.dk-nav a svg.i { width: clamp(18px, 1.1vw, 22px); height: clamp(18px, 1.1vw, 22px); }
+.dk-nav p, .dk-me span { font-size: clamp(13px, .8vw, 16px); }
+.dk-me b { font-size: clamp(14px, .9vw, 17px); }
+.dk-me img { width: clamp(40px, 2.5vw, 52px); height: clamp(40px, 2.5vw, 52px); }
+.dk-panel { padding: clamp(22px, 1.6vw, 34px); }
+.dk-panel__head h2 { font-size: clamp(20px, 1.35vw, 28px); line-height: 1.3; }
+.dk-panel__head a { font-size: clamp(14px, .9vw, 18px); }
+.dk-table { font-size: clamp(14px, .9vw, 18px); line-height: 1.4; }
+.dk-table th { font-size: clamp(13px, .8vw, 16px); }
+.dk-table td { padding-block: clamp(14px, 1vw, 22px); }
+.dk-status { font-size: clamp(13px, .85vw, 17px); }
+.dk-rows b { font-size: clamp(15px, .95vw, 19px); line-height: 1.35; }
+.dk-rows span { font-size: clamp(13px, .82vw, 16px); }
+.dk-h1-fluid { margin: 0; font: 500 clamp(36px, 2.6vw, 60px)/1.12 var(--font-sans); letter-spacing: -.02em; }
+

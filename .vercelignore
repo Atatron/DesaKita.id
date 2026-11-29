@@ -1,0 +1,10 @@
+/vendor
+/node_modules
+/tests
+/storage/logs
+/storage/framework
+*.j
+.env
+.env.*
+!.env.example
+!.env.vercel.example
