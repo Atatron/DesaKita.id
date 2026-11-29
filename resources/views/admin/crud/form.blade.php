@@ -12,7 +12,7 @@
     <label>{{ $f[1] }} @if(!empty($f['required']))<span style="color:var(--red)">*</span>@endif</label>
     @if($type==='textarea')<textarea name="{{ $name }}" rows="{{ $f['rows'] ?? 3 }}">{{ $val }}</textarea>
     @elseif($type==='select')<select name="{{ $name }}">@foreach($f['options'] as $k=>$l)<option value="{{ $k }}" {{ (string)$val===(string)$k?'selected':'' }}>{{ $l }}</option>@endforeach</select>
-    @elseif($type==='image')@if($row && $row->$name)<img src="{{ asset('storage/'.$row->$name) }}" style="max-height:90px;border-radius:12px;display:block;margin-bottom:6px" alt="">@endif<input type="file" name="{{ $name }}" accept="image/*">
+    @elseif($type==='image')@if($row && $row->$name)<img src="{{ media_url($row->$name) }}" style="max-height:90px;border-radius:12px;display:block;margin-bottom:6px" alt="">@endif<input type="file" name="{{ $name }}" accept="image/*">
     @elseif($type==='password')<input type="password" name="{{ $name }}" autocomplete="new-password" placeholder="{{ $row ? 'Kosongkan bila tidak diubah' : '' }}">
     @else<input type="{{ $type==='datetime'?'datetime-local':$type }}" name="{{ $name }}" value="{{ $val }}" @if($type==='number') step="{{ $f['step'] ?? 'any' }}" @endif>
     @endif

@@ -23,7 +23,7 @@
     </table></div>
   </div>
   @if($head)
-  <div class="card center" style="margin-top:18px"><div class="avatar">@if($head->photo)<img src="{{ asset('storage/'.$head->photo) }}" alt="">@else {{ mb_substr($head->name,0,1) }} @endif</div>
+  <div class="card center" style="margin-top:18px"><div class="avatar">@if($head->photo)<img src="{{ media_url($head->photo) }}" alt="">@else {{ mb_substr($head->name,0,1) }} @endif</div>
     <h3 style="margin:0">{{ $head->name }}</h3><div class="muted">{{ $head->position }}</div>
     <p style="margin-top:12px"><a class="btn sec sm" href="{{ route('pemerintahan') }}">Lihat struktur pemerintahan →</a></p></div>
   @endif

@@ -9,7 +9,7 @@
     <a href="{{ route('berita') }}" class="small">← Semua berita</a>
     <h1 style="margin-top:10px">{{ $detail->title }}</h1>
     <span class="badge {{ $detail->category==='bencana'?'red':'' }}">{{ ucfirst($detail->category) }}</span> <span class="muted small">{{ $detail->published_at?->translatedFormat('d F Y') }}</span>
-    @if($detail->image)<div class="thumb" style="margin-top:14px"><img src="{{ asset('storage/'.$detail->image) }}" alt=""></div>@endif
+    @if($detail->image)<div class="thumb" style="margin-top:14px"><img src="{{ media_url($detail->image) }}" alt=""></div>@endif
     <div style="margin-top:16px;font-size:1.03rem">{!! nl2br(e($detail->body)) !!}</div>
   </article>
 @else
@@ -28,7 +28,7 @@
       <form method="get" class="inline" style="margin-bottom:16px"><input type="text" name="q" value="{{ request('q') }}" placeholder="Cari berita…" style="flex:1"><button class="btn sm">Cari</button></form>
       <div class="grid g2">
         @forelse($list as $n)
-          <a class="gc" href="{{ route('berita',$n->slug) }}" style="color:inherit;text-decoration:none"><div class="im">@if($n->image)<img src="{{ asset('storage/'.$n->image) }}" alt="">@else @endif</div>
+          <a class="gc" href="{{ route('berita',$n->slug) }}" style="color:inherit;text-decoration:none"><div class="im">@if($n->image)<img src="{{ media_url($n->image) }}" alt="">@else @endif</div>
             <div class="bd"><small>{{ ucfirst($n->category) }}</small><b>{{ $n->title }}</b><p class="muted small" style="margin:0">{{ \Illuminate\Support\Str::limit($n->excerpt,100) }}</p><span class="muted small">{{ $n->published_at?->translatedFormat('d F Y') }}</span></div></a>
         @empty <p class="muted">Belum ada berita.</p> @endforelse
       </div>

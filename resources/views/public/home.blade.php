@@ -39,7 +39,7 @@
   <div class="sec-t"><h2>Kabar Terbaru</h2><a href="{{ route('berita') }}">Lihat semua →</a></div>
   <div class="grid g3">
     @foreach($latestNews as $n)
-      <a class="news-card" href="{{ route('berita',$n->slug) }}"><div class="th">@if($n->image)<img src="{{ asset('storage/'.$n->image) }}" alt="">@endif</div><div><small>{{ $n->category }}</small><b>{{ $n->title }}</b></div></a>
+      <a class="news-card" href="{{ route('berita',$n->slug) }}"><div class="th">@if($n->image)<img src="{{ media_url($n->image) }}" alt="">@endif</div><div><small>{{ $n->category }}</small><b>{{ $n->title }}</b></div></a>
     @endforeach
   </div>
 

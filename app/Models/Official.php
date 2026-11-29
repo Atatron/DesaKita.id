@@ -13,6 +13,6 @@ class Official extends Model
     public function getPhotoUrlAttribute(): ?string
     {
         if (! $this->photo) return null;
-        return str_starts_with($this->photo, 'img/') ? asset($this->photo) : asset('storage/'.$this->photo);
+        return str_starts_with($this->photo, 'img/') ? asset($this->photo) : media_url($this->photo);
     }
 }

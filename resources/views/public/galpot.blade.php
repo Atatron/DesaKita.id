@@ -22,7 +22,7 @@
   @else
     <div class="grid g3">
       @forelse($items as $i)
-        <div class="gc"><div class="im">@if($i->image)<img src="{{ asset('storage/'.$i->image) }}" alt="{{ $i->name }}">@else <span>{{ $lbl[$i->type] ?? '' }}</span> @endif</div>
+        <div class="gc"><div class="im">@if($i->image)<img src="{{ media_url($i->image) }}" alt="{{ $i->name }}">@else <span>{{ $lbl[$i->type] ?? '' }}</span> @endif</div>
           <div class="bd"><small>{{ $lbl[$i->type] }}@if($i->type!=='galeri') · <span style="color:{{ $i->availability==='habis'?'#ff9aa0':'var(--lime2)' }}">{{ $av[$i->availability][1] ?? '' }}</span>@endif</small>
             <b>{{ $i->name }}</b><p class="muted small" style="margin:0">{{ $i->description }}</p>
             @if($i->producer)<div class="small">Produsen: {{ $i->producer }}</div>@endif

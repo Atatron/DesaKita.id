@@ -101,8 +101,8 @@ class CrudController extends Controller
             if ($type === 'checkbox') { $out[$name] = $request->boolean($name); continue; }
             if ($type === 'image') {
                 if ($request->hasFile($name)) {
-                    if ($row?->$name) Storage::disk('public')->delete($row->$name);
-                    $out[$name] = $request->file($name)->store('uploads', 'public');
+                    if ($row?->$name) Storage::disk(config('filesystems.media_disk'))->delete($row->$name);
+                    $out[$name] = $request->file($name)->store('uploads', config('filesystems.media_disk'));
                 }
                 continue;
             }
