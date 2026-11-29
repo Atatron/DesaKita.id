@@ -27,7 +27,7 @@
     @foreach(array_slice($nav,1) as [$r,$i,$l])
       <a href="{{ route($r) }}" class="{{ request()->routeIs($r) ? 'on' : '' }}">{{ $l }}</a>
     @endforeach
-    @auth @if(auth()->user()->isWarga()) <a href="{{ route('pelayanan') }}">{{ \Illuminate\Support\Str::words(auth()->user()->name,1,'') }}</a> @endif @else <a href="{{ route('login') }}" class="on">Masuk</a> @endauth
+    @auth @if(auth()->user()->isWarga()) <a href="{{ route('pelayanan') }}">{{ \Illuminate\Support\Str::words(auth()->user()->name,1,'') }}</a> @endif @endauth
   </nav>
 </div></header>
 

@@ -7,7 +7,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 
-/* ===== Halaman publik (9 halaman: beranda, profil, infografis, pemerintahan, berita, galpot, pelayanan, masuk, kontak) ===== */
+/* ===== Halaman publik (8 halaman: beranda, profil, infografis, pemerintahan, berita, galpot, pelayanan (login warga ada di sini), kontak) ===== */
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/profil', [PageController::class, 'profil'])->name('profil');
 Route::get('/infografis', [PageController::class, 'infografis'])->name('infografis');
@@ -21,8 +21,8 @@ Route::get('/verifikasi/{code}', [PageController::class, 'verifikasi'])->name('v
 Route::post('/deka', [ServiceController::class, 'deka'])->name('deka')->middleware('throttle:30,1');
 
 /* ===== Akun warga ===== */
-Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:10,1');
+Route::redirect('/masuk', '/pelayanan')->name('login');
+Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
 Route::post('/aktivasi', [AuthController::class, 'activate'])->middleware('auth')->name('aktivasi');
 Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
 

@@ -11,11 +11,6 @@ class AuthController extends Controller
 {
     /* ---------- Warga: login & aktivasi (akun dibuat oleh perangkat desa) ---------- */
 
-    public function showLogin()
-    {
-        return view('auth.login');
-    }
-
     public function login(Request $request)
     {
         $data = $request->validate(['nik' => 'required|digits:16', 'password' => 'required']);
@@ -29,7 +24,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $user->update(['last_login_at' => now()]);
 
-        return redirect()->route($user->must_change_password ? 'login' : 'pelayanan');
+        return redirect()->route('pelayanan');
     }
 
     public function activate(Request $request)

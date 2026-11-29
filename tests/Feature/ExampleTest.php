@@ -13,7 +13,7 @@ class ExampleTest extends TestCase
     public function test_public_pages_load(): void
     {
         $this->seed();
-        foreach (['/', '/profil', '/infografis', '/pemerintahan', '/berita', '/galpot', '/pelayanan', '/kontak', '/masuk', '/admin/login'] as $url) {
+        foreach (['/', '/profil', '/infografis', '/pemerintahan', '/berita', '/galpot', '/pelayanan', '/kontak', '/admin/login'] as $url) {
             $this->get($url)->assertOk();
         }
     }

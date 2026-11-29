@@ -206,3 +206,11 @@ nav.main a{font-size:clamp(14px,.95vw,18px);padding-inline:clamp(12px,1.1vw,22px
 #tour .tour-body{flex:1;min-width:0;box-sizing:border-box}
 #tour .tour-bar{flex-wrap:wrap}
 #tour button{white-space:nowrap}
+
+/* Form masuk warga di halaman Pelayanan */
+.dk-head .dk-login .dk-loginform{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:6px}
+.dk-loginform input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+.dk-loginform input::placeholder{color:rgba(255,255,255,.55)}
+.dk-loginform input:focus{outline:2px solid var(--lime);outline-offset:1px}
+.dk-loginform .err{color:#ff9d9d;font-size:.85rem}
+.dk-loginform .dk-btn{width:100%;justify-content:center}

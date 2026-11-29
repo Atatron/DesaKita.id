@@ -1,18 +1,26 @@
 @extends('layouts.app')
 @section('title','Pelayanan')
 @section('content')
-@php $tab = request('tab','layanan'); $st=['diajukan'=>['amber','Diajukan'],'perlu_revisi'=>['red','Perlu revisi'],'diverifikasi'=>['blue','Menunggu TTE'],'terbit'=>['','Terbit'],'diterima'=>['gray','Diterima'],'diproses'=>['amber','Diproses'],'selesai'=>['','Selesai']]; @endphp
+@php $needsAct = auth()->check() && auth()->user()->isWarga() && auth()->user()->must_change_password; $tab = request('tab','layanan'); $st=['diajukan'=>['amber','Diajukan'],'perlu_revisi'=>['red','Perlu revisi'],'diverifikasi'=>['blue','Menunggu TTE'],'terbit'=>['','Terbit'],'diterima'=>['gray','Diterima'],'diproses'=>['amber','Diproses'],'selesai'=>['','Selesai']]; @endphp
 
 <div class="wrap dk">
 <div class="dk-head"><div><h1 class="dk-h1">Pelayanan Warga</h1><p class="dk-lead" style="margin-top:14px">Ajukan e-surat, sampaikan pengaduan, dan ikut voting, kapan saja.</p></div>
-@if(!$warga)
-    <div class="dk-glass dk-info dk-login"><div class="dk-info__top"><span class="dk-pin">@include('partials.aicon',['n'=>'person'])</span><div><b>Masuk dengan Akun Warga</b><small>Akun warga dibuat oleh perangkat desa. Hubungi kantor desa bila belum memiliki akun.</small></div></div>
-      <a class="dk-btn dk-btn--primary" href="{{ route('login') }}">Masuk / Aktivasi Akun</a></div>
+@if(!$warga && !$needsAct)
+    <div class="dk-glass dk-info dk-login" id="masuk"><div class="dk-info__top"><span class="dk-pin">@include('partials.aicon',['n'=>'person'])</span><div><b>Masuk Warga</b><small>Akun dibuat oleh Perangkat Desa. Gunakan NIK dan kata sandi awal dari kantor desa; Anda akan diminta menggantinya saat pertama masuk.</small></div></div>
+      <form method="post" action="{{ route('login.submit') }}" class="dk-loginform">@csrf
+        <input type="text" name="nik" value="{{ old('nik') }}" inputmode="numeric" maxlength="16" placeholder="NIK (16 digit)" aria-label="NIK" required>@error('nik')<div class="err">{{ $message }}</div>@enderror
+        <input type="password" name="password" placeholder="Kata sandi" aria-label="Kata sandi" required>
+        <button class="dk-btn dk-btn--primary" type="submit">Masuk</button></form></div>
 @endif
 </div>
   @if(session('ok'))<div class="flash">{{ session('ok') }}</div>@endif
-  @if(!$warga)
-  @else
+  @if($needsAct)
+    <div class="card" style="max-width:460px;margin:0 auto"><h2>Aktivasi Akun</h2><p class="muted">Selamat datang, <b>{{ auth()->user()->name }}</b>. Buat kata sandi baru untuk mengaktifkan akun Anda.</p>
+      <form method="post" action="{{ route('aktivasi') }}">@csrf
+        <label>Kata sandi baru (min. 8 karakter)</label><input type="password" name="password" required>@error('password')<div class="err">{{ $message }}</div>@enderror
+        <label>Ulangi kata sandi</label><input type="password" name="password_confirmation" required>
+        <p><button class="btn">Aktifkan akun</button></p></form></div>
+  @elseif($warga)
     <div class="row-between" style="margin-bottom:12px"><span>Halo, <b>{{ auth()->user()->name }}</b> </span>
       <form method="post" action="{{ route('logout') }}">@csrf<button class="btn sm ghost">Keluar</button></form></div>
     <div class="tabs">@foreach(['layanan'=>'Hub Layanan','surat'=>'E-Surat','pengaduan'=>'Pengaduan','voting'=>'Voting & Survei'] as $k=>$l)<a class="{{ $tab===$k?'on':'' }}" href="{{ route('pelayanan',['tab'=>$k]) }}">{{ $l }}</a>@endforeach</div>

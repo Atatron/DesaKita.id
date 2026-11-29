@@ -19,7 +19,7 @@
   <div class="home-top">
     <img src="{{ asset('img/mark.png') }}" alt="" style="filter:brightness(0) invert(1)">
     <div class="hi"><b>{{ $greet }}</b><span>{{ $u && $u->isWarga() ? 'Warga '.$u->name : 'Warga '.$S('village_name') }}</span></div>
-    <a class="av" href="{{ $u && $u->isWarga() ? route('pelayanan') : route('login') }}" title="{{ $u ? 'Akun saya' : 'Masuk' }}">{{ $u ? mb_substr($u->name,0,1) : '↪' }}</a>
+    <a class="av" href="{{ route('pelayanan') }}" title="{{ $u ? 'Akun saya' : 'Masuk' }}">{{ $u ? mb_substr($u->name,0,1) : '↪' }}</a>
   </div>
 
   <div class="wx">

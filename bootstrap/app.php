@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias(['role' => EnsureRole::class]);
-        $middleware->redirectGuestsTo(fn ($request) => $request->is('admin*') ? route('admin.login') : route('login'));
+        $middleware->redirectGuestsTo(fn ($request) => $request->is('admin*') ? route('admin.login') : route('pelayanan'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
