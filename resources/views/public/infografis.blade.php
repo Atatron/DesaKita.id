@@ -46,11 +46,11 @@
     <details class="acc"><summary>Fasilitas & Layanan</summary><div class="body"><div class="grid g2" style="margin-top:12px">
       @foreach($g('fasilitas') as $s)<div class="row-between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>{{ $s->label }}</span><b style="color:var(--lime)">{{ $nf($s->value) }}</b></div>@endforeach</div></div></details>
 
-    <div class="card" style="margin-top:14px"><div class="small" style="color:var(--lime);font-weight:700;letter-spacing:.05em">VISI & VALUE DESA</div><h3 style="margin:6px 0">Visi Desa {{ $S('village_name') }}</h3><p class="muted">“{{ $S('vision') }}”</p><a class="pill" href="{{ route('profil') }}">Profil lengkap →</a></div>
+    <div class="card" style="margin-top:14px"><div class="small" style="color:var(--lime);font-weight:500;letter-spacing:.05em">VISI & VALUE DESA</div><h3 style="margin:6px 0">Visi Desa {{ $S('village_name') }}</h3><p class="muted">“{{ $S('vision') }}”</p><a class="pill" href="{{ route('profil') }}">Profil lengkap →</a></div>
 
   @else
     @php $sd=$g('sdgs'); $avg=$sd->count()?round($sd->avg('value'),1):null; @endphp
-    <div class="card"><div class="small" style="color:var(--lime);font-weight:700">SDGs DESA</div><h2 style="margin:6px 0">Desa berkelanjutan, warga sejahtera.</h2><p class="muted">18 tujuan untuk masa depan desa yang inklusif, tangguh, dan lestari.</p>
+    <div class="card"><div class="small" style="color:var(--lime);font-weight:500">SDGs DESA</div><h2 style="margin:6px 0">Desa berkelanjutan, warga sejahtera.</h2><p class="muted">18 tujuan untuk masa depan desa yang inklusif, tangguh, dan lestari.</p>
       @if($avg)<div class="idx"><div class="ring" style="--v:{{ $avg }}"><span>{{ str_replace('.',',',$avg) }}</span></div><div><b>Indeks SDGs Desa</b><div class="muted small">dari 100 (data contoh)</div></div></div>@else<span class="badge gray">Data capaian belum tersedia</span>@endif</div>
     <h3 style="margin:24px 0 12px">Tujuan SDGs Desa</h3>
     <div class="grid g2">@foreach($sd as $k=>$s)<div class="sdg"><small>{{ sprintf('%02d',$k+1) }}</small><b>{{ $s->label }}</b><div class="bar"><i style="width:{{ $s->value }}%"></i></div><div class="muted small" style="margin-top:4px">{{ str_replace('.',',',$s->value+0) }}</div></div>@endforeach</div>
