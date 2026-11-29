@@ -73,9 +73,11 @@ if(window.L){
  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO'}).addTo(m);
  const layer=L.layerGroup().addTo(m); let cat='semua', q='';
  function draw(){layer.clearLayers();const list=document.getElementById('plist');list.innerHTML='';
-  pts.filter(p=>(cat==='semua'||p.category===cat)&&p.name.toLowerCase().includes(q)).forEach(p=>{
-   const mk=L.marker([p.lat,p.lng]).addTo(layer).bindPopup('<b>'+p.name+'</b><br>'+(p.description||''));
+  pts.filter(p=>(cat==='semua'||p.category===cat)&&p.name.toLowerCase().includes(q)).forEach((p,ix)=>{
+   const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'dk-pinmk',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(layer).bindPopup('<b>'+p.name+'</b><br>'+(p.description||''));
    const d=document.createElement('div');d.className='place';d.innerHTML='<span class="pi">'+(icons[p.category]||'')+'</span><div><b>'+p.name+'</b><div class="muted small">'+(p.description||'')+'</div></div>';
+   const el=mk.getElement(); if(el) el.style.setProperty('--d',(ix*90)+'ms');
+   d.onmouseenter=()=>{const e=mk.getElement(); if(e) e.classList.add('hi')}; d.onmouseleave=()=>{const e=mk.getElement(); if(e) e.classList.remove('hi')};
    d.onclick=()=>{m.setView([p.lat,p.lng],17);mk.openPopup();window.scrollTo({top:0,behavior:'smooth'})};list.appendChild(d);});}
  document.querySelectorAll('#mchips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mchips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;draw()});
  document.getElementById('msearch').oninput=e=>{q=e.target.value.toLowerCase();draw()};

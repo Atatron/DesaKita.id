@@ -29,6 +29,12 @@
         @forelse($letters as $l)
           <div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row-between"><b>{{ $l->type }}</b><span class="badge {{ $st[$l->status][0] }}">{{ $st[$l->status][1] }}</span></div>
             <div class="muted small">{{ $l->ticket }} · {{ $l->created_at->translatedFormat('d M Y') }}</div>
+            @php $ix=['diajukan'=>1,'perlu_revisi'=>1,'diverifikasi'=>2,'terbit'=>3][$l->status] ?? 1; @endphp
+            <div class="steps pre" aria-label="Tahapan surat">
+              <div class="s done"><i></i>Diajukan</div><div class="ln {{ $ix>=2?'done':'' }}"><b></b></div>
+              <div class="s {{ $l->status==='perlu_revisi'?'warn':($ix>=2?'done':($ix==1?'now':'')) }}"><i></i>{{ $l->status==='perlu_revisi'?'Perlu revisi':'Diverifikasi' }}</div><div class="ln {{ $ix>=3?'done':'' }}"><b></b></div>
+              <div class="s {{ $ix>=3?'done':($ix==2?'now':'') }}"><i></i>Terbit</div>
+            </div>
             @if($l->status==='perlu_revisi')<div class="flash bad small" style="margin:8px 0">Catatan: {{ $l->note }}</div>
               <form method="post" action="{{ route('surat.ulang',$l) }}">@csrf<textarea name="purpose" rows="2">{{ $l->purpose }}</textarea><button class="btn sm" style="margin-top:6px">Kirim ulang</button></form>@endif
             @if($l->status==='terbit')<div class="row-between" style="margin-top:8px"><span class="small">No. {{ $l->letter_number }}</span>

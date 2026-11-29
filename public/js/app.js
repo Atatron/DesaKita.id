@@ -24,9 +24,11 @@
   function add(t, c) { var d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = t; log.appendChild(d); log.scrollTop = log.scrollHeight; }
   function ask(q) {
     add(q, 'me');
+    var ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<span></span><span></span><span></span>'; log.appendChild(ty); log.scrollTop = log.scrollHeight;
+    var t0 = Date.now(), done = function (txt) { setTimeout(function () { ty.remove(); add(txt, 'bot'); }, Math.max(0, 650 - (Date.now() - t0))); };
     fetch(window.DEKA_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': window.CSRF, 'Accept': 'application/json' }, body: JSON.stringify({ q: q }) })
-      .then(function (r) { return r.json() }).then(function (j) { add(j.answer || 'Maaf, terjadi kesalahan.', 'bot') })
-      .catch(function () { add('Maaf, Si Deka sedang tidak tersambung.', 'bot') });
+      .then(function (r) { return r.json() }).then(function (j) { done(j.answer || 'Maaf, terjadi kesalahan.') })
+      .catch(function () { done('Maaf, Si Deka sedang tidak tersambung.') });
   }
   document.getElementById('deka-form').onsubmit = function (e) { e.preventDefault(); var i = document.getElementById('deka-q'); if (i.value.trim()) { ask(i.value.trim()); i.value = ''; } };
   log.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') ask(e.target.textContent) });

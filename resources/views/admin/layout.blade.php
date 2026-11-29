@@ -11,7 +11,7 @@
 @endphp
 <!doctype html><html lang="id" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title','Dashboard') — CMS DesaKita</title>
-<link rel="stylesheet" href="{{ asset('css/app.css') }}"><link rel="stylesheet" href="{{ asset('css/site.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/tokens.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/bundle.css') }}"><link rel="stylesheet" href="{{ asset('css/admin.css') }}"></head>
+<link rel="stylesheet" href="{{ asset('css/app.css') }}"><link rel="stylesheet" href="{{ asset('css/site.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/tokens.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/bundle.css') }}"><link rel="stylesheet" href="{{ asset('css/admin.css') }}"><link rel="stylesheet" href="{{ asset('css/motion.css') }}"></head>
 <body class="adm-body"><div class="dk dk-shell">
 <aside class="dk-side">
   <a class="dk-brand" href="{{ route('admin.dashboard') }}"><img class="mark" src="{{ asset('img/dk/desakita-mark-white.png') }}" alt=""><img class="word" src="{{ asset('img/dk/desakita-wordmark-white.png') }}" alt="desakita"></a>
@@ -39,4 +39,4 @@
   @if(session('ok'))<div class="flash">{{ session('ok') }}</div>@endif
   @if($errors->any())<div class="flash bad">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
   @yield('content')
-</main></div></body></html>
+</main></div><script src="{{ asset('js/motion.js') }}" defer></script></body></html>

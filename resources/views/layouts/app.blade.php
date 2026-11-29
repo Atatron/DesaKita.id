@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/site.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/tokens.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/bundle.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/site.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/tokens.css') }}"><link rel="stylesheet" href="{{ asset('css/dk/bundle.css') }}"><link rel="stylesheet" href="{{ asset('css/motion.css') }}">
   @stack('head')
 </head>
 <body>
@@ -58,6 +58,7 @@
 </div>
 <script>window.DEKA_URL="{{ route('deka') }}";window.CSRF="{{ csrf_token() }}";</script>
 <script src="{{ asset('js/app.js') }}"></script>
+<script src="{{ asset('js/motion.js') }}" defer></script>
 @stack('scripts')
 </body>
 </html>
